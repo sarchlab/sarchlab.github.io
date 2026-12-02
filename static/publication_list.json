@@ -51,6 +51,11 @@
                 "icon": "/file_outline.svg",
                 "link": "/vis_the_invisible.pdf",
                 "text": "PDF"
+            },
+            {
+                "icon": "/youtube.svg",
+                "link": "https://www.youtube.com/watch?v=wIstp4kS32A&t=4294s",
+                "text": "Talk Video"
             }
         ],
         "type": "conference",
