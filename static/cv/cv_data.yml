@@ -927,8 +927,52 @@ sections:
               - '2024'
   - id: serviceToWm
     title: Service to William & Mary
-    entries: []
-    subsections:
+    entries:
+      - meta:
+          - Jan 2027 - Jun 2028
+        content:
+          - html: <strong>Faculty Research Committee</strong> CDSP Representative
+      - meta:
+          - Sep 2022 - Present
+        content:
+          - html: <strong>Research Computing Advisory Committee</strong> Member
+      - meta:
+          - Jan 2027 - Aug 2027
+        content:
+          - html: <strong>Computer Science Graduate Admission</strong> Member
+      - meta:
+          - html: <strong>Sep 2025 - Aug 2026</strong>
+        content:
+          - null
+          - html: <strong>Undergraduate Advising</strong> Pre-Major Advisor (7 students)
+          - html: <strong>Department-Level Committees</strong> Computer Science Undergraduate Curriculum · Computer Science Web Presence
+      - meta:
+          - html: <strong>Sep 2024 - Aug 2025</strong>
+        content:
+          - null
+          - html: <strong>Undergraduate Advising</strong> Pre-Major Advisor (7 students)
+          - html: <strong>Department-Level Committees</strong> Computer Science Graduate Recruiting (Chair) · Computer Science Web Presence · Computer Science Colloquium
+      - meta:
+          - html: <strong>Sep 2023 - Aug 2024</strong>
+        content:
+          - null
+          - html: <strong>Undergraduate Advising</strong> CS Major Advisor (4 students) · Pre-Major Advisor (8 students)
+          - html: <strong>University-Wide Committees</strong> Generative AI University Teaching &amp; Learning Project (UTLP)
+          - html: <strong>Department-Level Committees</strong> Computer Science Graduate Recruiting · Computer Science Web Presence · Computer Science Colloquium
+      - meta:
+          - html: <strong>Sep 2022 - Aug 2023</strong>
+        content:
+          - null
+          - html: <strong>Undergraduate Advising</strong> CS Major Advisor (2 students) · Pre-Major Advisor (10 students)
+          - html: <strong>University-Wide Committees</strong> S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
+          - html: <strong>Department-Level Committees</strong> Computer Science Web Presence (Chair) · Data Science Faculty Recruitment · Computer Science Colloquium · Computer Science Graduate Admission · Computer Science Graduate Recruiting · Computer Science System
+      - meta:
+          - html: <strong>Sep 2021 - Aug 2022</strong>
+        content:
+          - null
+          - html: <strong>Undergraduate Advising</strong> Pre-Major Advisor (6 students)
+          - html: <strong>University-Wide Committees</strong> S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
+          - html: <strong>Department-Level Committees</strong> Computer Science Web Presence · Computer Science Curriculum
       # - id: eventOrganization
       #   title: Event Organization
       #   entries:
@@ -954,75 +998,3 @@ sections:
       #         - Supported national recruitment effort targeting prospective MS and PhD candidates
       #       meta:
       #         - 11/9/2024
-      - id: serviceWmAppointments
-        title: Ongoing and Upcoming Appointments
-        condensed: true
-        entries:
-          - content:
-              - Faculty Research Committee
-              - CDSP Representative · Jan 2027 - Jun 2028
-          - content:
-              - Research Computing Advisory Committee
-              - Member · Sep 2022 - Present
-          - content:
-              - Computer Science Graduate Admission
-              - Member · Jan 2027 - Aug 2027
-      - id: serviceWm2025
-        title: Sep 2025 - Aug 2026
-        condensed: true
-        entries:
-          - content:
-              - Undergraduate Advising
-              - Pre-Major Advisor (7 students)
-          - content:
-              - Department-Level Committees
-              - Computer Science Undergraduate Curriculum · Computer Science Web Presence
-      - id: serviceWm2024
-        title: Sep 2024 - Aug 2025
-        condensed: true
-        entries:
-          - content:
-              - Undergraduate Advising
-              - Pre-Major Advisor (7 students)
-          - content:
-              - Department-Level Committees
-              - Computer Science Graduate Recruiting (Chair) · Computer Science Web Presence · Computer Science Colloquium
-      - id: serviceWm2023
-        title: Sep 2023 - Aug 2024
-        condensed: true
-        entries:
-          - content:
-              - Undergraduate Advising
-              - CS Major Advisor (4 students) · Pre-Major Advisor (8 students)
-          - content:
-              - University-Wide Committees
-              - Generative AI University Teaching & Learning Project (UTLP)
-          - content:
-              - Department-Level Committees
-              - Computer Science Graduate Recruiting · Computer Science Web Presence · Computer Science Colloquium
-      - id: serviceWm2022
-        title: Sep 2022 - Aug 2023
-        condensed: true
-        entries:
-          - content:
-              - Undergraduate Advising
-              - CS Major Advisor (2 students) · Pre-Major Advisor (10 students)
-          - content:
-              - University-Wide Committees
-              - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
-          - content:
-              - Department-Level Committees
-              - Computer Science Web Presence (Chair) · Data Science Faculty Recruitment · Computer Science Colloquium · Computer Science Graduate Admission · Computer Science Graduate Recruiting · Computer Science System
-      - id: serviceWm2021
-        title: Sep 2021 - Aug 2022
-        condensed: true
-        entries:
-          - content:
-              - Undergraduate Advising
-              - Pre-Major Advisor (6 students)
-          - content:
-              - University-Wide Committees
-              - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
-          - content:
-              - Department-Level Committees
-              - Computer Science Web Presence · Computer Science Curriculum
