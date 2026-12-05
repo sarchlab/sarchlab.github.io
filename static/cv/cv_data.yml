@@ -927,52 +927,8 @@ sections:
               - '2024'
   - id: serviceToWm
     title: Service to William & Mary
-    entries:
-      - meta:
-          - Jan 2027 - Jun 2028
-        content:
-          - html: <strong>Faculty Research Committee</strong> CDSP Representative
-      - meta:
-          - Sep 2022 - Present
-        content:
-          - html: <strong>Research Computing Advisory Committee</strong> Member
-      - meta:
-          - Jan 2027 - Aug 2027
-        content:
-          - html: <strong>Computer Science Graduate Admission</strong> Member
-      - meta:
-          - html: <strong>Sep 2025 - Aug 2026</strong>
-        content:
-          - null
-          - html: <strong>Undergraduate Advising</strong> Pre-Major Advisor (7 students)
-          - html: <strong>Department-Level Committees</strong> Computer Science Undergraduate Curriculum · Computer Science Web Presence
-      - meta:
-          - html: <strong>Sep 2024 - Aug 2025</strong>
-        content:
-          - null
-          - html: <strong>Undergraduate Advising</strong> Pre-Major Advisor (7 students)
-          - html: <strong>Department-Level Committees</strong> Computer Science Graduate Recruiting (Chair) · Computer Science Web Presence · Computer Science Colloquium
-      - meta:
-          - html: <strong>Sep 2023 - Aug 2024</strong>
-        content:
-          - null
-          - html: <strong>Undergraduate Advising</strong> CS Major Advisor (4 students) · Pre-Major Advisor (8 students)
-          - html: <strong>University-Wide Committees</strong> Generative AI University Teaching &amp; Learning Project (UTLP)
-          - html: <strong>Department-Level Committees</strong> Computer Science Graduate Recruiting · Computer Science Web Presence · Computer Science Colloquium
-      - meta:
-          - html: <strong>Sep 2022 - Aug 2023</strong>
-        content:
-          - null
-          - html: <strong>Undergraduate Advising</strong> CS Major Advisor (2 students) · Pre-Major Advisor (10 students)
-          - html: <strong>University-Wide Committees</strong> S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
-          - html: <strong>Department-Level Committees</strong> Computer Science Web Presence (Chair) · Data Science Faculty Recruitment · Computer Science Colloquium · Computer Science Graduate Admission · Computer Science Graduate Recruiting · Computer Science System
-      - meta:
-          - html: <strong>Sep 2021 - Aug 2022</strong>
-        content:
-          - null
-          - html: <strong>Undergraduate Advising</strong> Pre-Major Advisor (6 students)
-          - html: <strong>University-Wide Committees</strong> S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
-          - html: <strong>Department-Level Committees</strong> Computer Science Web Presence · Computer Science Curriculum
+    entries: []
+    subsections:
       # - id: eventOrganization
       #   title: Event Organization
       #   entries:
@@ -998,3 +954,160 @@ sections:
       #         - Supported national recruitment effort targeting prospective MS and PhD candidates
       #       meta:
       #         - 11/9/2024
+      - id: serviceWmAdvisingEntries
+        title: William & Mary Undergraduate Advising
+        condensed: true
+        entries:
+          - content:
+              - Pre-Major Advisor
+              - 7 students
+            meta:
+              - Sep 2025 - Aug 2026
+          - content:
+              - Pre-Major Advisor
+              - 7 students
+            meta:
+              - Sep 2024 - Aug 2025
+          - content:
+              - CS Major Advisor
+              - 4 students
+            meta:
+              - Sep 2023 - Aug 2024
+          - content:
+              - Pre-Major Advisor
+              - 8 students
+            meta:
+              - Sep 2023 - Aug 2024
+          - content:
+              - CS Major Advisor
+              - 2 students
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Pre-Major Advisor
+              - 10 students
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Pre-Major Advisor
+              - 6 students
+            meta:
+              - Sep 2021 - Aug 2022
+      - id: serviceWmUniversityEntries
+        title: William & Mary University-Wide Committee
+        condensed: true
+        entries:
+          - content:
+              - CDSP Representative
+              - Faculty Research Committee
+            meta:
+              - Jan 2027 - Jun 2028
+          - content:
+              - Member
+              - Generative AI University Teaching & Learning Project (UTLP)
+            meta:
+              - Sep 2023 - Aug 2024
+          - content:
+              - Member
+              - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Member
+              - Research Computing Advisory Committee
+            meta:
+              - Sep 2022 - Present
+          - content:
+              - Member
+              - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
+            meta:
+              - Sep 2021 - Aug 2022
+      - id: serviceWmDepartmentEntries
+        title: William & Mary Department-Level Committee
+        condensed: true
+        entries:
+          - content:
+              - Member
+              - Computer Science Graduate Admission
+            meta:
+              - Jan 2027 - Aug 2027
+          - content:
+              - Member
+              - Computer Science Undergraduate Curriculum
+            meta:
+              - Sep 2025 - Aug 2026
+          - content:
+              - Member
+              - Computer Science Web Presence
+            meta:
+              - Sep 2025 - Aug 2026
+          - content:
+              - Chair
+              - Computer Science Graduate Recruiting
+            meta:
+              - Sep 2024 - Aug 2025
+          - content:
+              - Member
+              - Computer Science Web Presence
+            meta:
+              - Sep 2024 - Aug 2025
+          - content:
+              - Member
+              - Computer Science Colloquium
+            meta:
+              - Sep 2024 - Aug 2025
+          - content:
+              - Member
+              - Computer Science Graduate Recruiting
+            meta:
+              - Sep 2023 - Aug 2024
+          - content:
+              - Member
+              - Computer Science Web Presence
+            meta:
+              - Sep 2023 - Aug 2024
+          - content:
+              - Member
+              - Computer Science Colloquium
+            meta:
+              - Sep 2023 - Aug 2024
+          - content:
+              - Chair
+              - Computer Science Web Presence
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Member
+              - Data Science Faculty Recruitment
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Member
+              - Computer Science Colloquium
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Member
+              - Computer Science Graduate Admission
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Member
+              - Computer Science Graduate Recruiting
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Member
+              - Computer Science System
+            meta:
+              - Sep 2022 - Aug 2023
+          - content:
+              - Member
+              - Computer Science Web Presence
+            meta:
+              - Sep 2021 - Aug 2022
+          - content:
+              - Member
+              - Computer Science Curriculum
+            meta:
+              - Sep 2021 - Aug 2022
