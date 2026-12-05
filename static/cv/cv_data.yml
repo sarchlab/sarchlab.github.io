@@ -979,7 +979,7 @@ sections:
               - Pre-Major Advisor
               - 8 students
             meta:
-              - 2023 AY
+              - html: "&nbsp;"
           - content:
               - CS Major Advisor
               - 2 students
@@ -989,7 +989,7 @@ sections:
               - Pre-Major Advisor
               - 10 students
             meta:
-              - 2022 AY
+              - html: "&nbsp;"
           - content:
               - Pre-Major Advisor
               - 6 students
@@ -1042,7 +1042,7 @@ sections:
               - Member
               - Computer Science Web Presence
             meta:
-              - 2025 AY
+              - html: "&nbsp;"
           - content:
               - Chair
               - Computer Science Graduate Recruiting
@@ -1052,12 +1052,12 @@ sections:
               - Member
               - Computer Science Web Presence
             meta:
-              - 2024 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science Colloquium
             meta:
-              - 2024 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science Graduate Recruiting
@@ -1067,12 +1067,12 @@ sections:
               - Member
               - Computer Science Web Presence
             meta:
-              - 2023 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science Colloquium
             meta:
-              - 2023 AY
+              - html: "&nbsp;"
           - content:
               - Chair
               - Computer Science Web Presence
@@ -1082,27 +1082,27 @@ sections:
               - Member
               - Data Science Faculty Recruitment
             meta:
-              - 2022 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science Colloquium
             meta:
-              - 2022 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science Graduate Admission
             meta:
-              - 2022 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science Graduate Recruiting
             meta:
-              - 2022 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science System
             meta:
-              - 2022 AY
+              - html: "&nbsp;"
           - content:
               - Member
               - Computer Science Web Presence
@@ -1112,4 +1112,4 @@ sections:
               - Member
               - Computer Science Curriculum
             meta:
-              - 2021 AY
+              - html: "&nbsp;"
