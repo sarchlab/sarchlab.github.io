@@ -962,37 +962,37 @@ sections:
               - Pre-Major Advisor
               - 7 students
             meta:
-              - 2025 - 2026
+              - Sep 2025 - Aug 2026
           - content:
               - Pre-Major Advisor
               - 7 students
             meta:
-              - 2024 - 2025
+              - Sep 2024 - Aug 2025
           - content:
               - CS Major Advisor
               - 4 students
             meta:
-              - 2023 - 2024
+              - Sep 2023 - Aug 2024
           - content:
               - Pre-Major Advisor
               - 8 students
             meta:
-              - 2023 - 2024
+              - Sep 2023 - Aug 2024
           - content:
               - CS Major Advisor
               - 2 students
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Pre-Major Advisor
               - 10 students
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Pre-Major Advisor
               - 6 students
             meta:
-              - 2021 - 2022
+              - Sep 2021 - Aug 2022
       - id: serviceWmUniversityEntries
         title: William & Mary University-Wide Committee
         condensed: true
@@ -1006,103 +1006,108 @@ sections:
               - Member
               - Generative AI University Teaching & Learning Project (UTLP)
             meta:
-              - 2023 - 2024
+              - Sep 2023 - Aug 2024
           - content:
               - Member
               - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Member
               - Research Computing Advisory Committee
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Present
           - content:
               - Member
               - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
             meta:
-              - 2021 - 2022
+              - Sep 2021 - Aug 2022
       - id: serviceWmDepartmentEntries
         title: William & Mary Department-Level Committee
         condensed: true
         entries:
           - content:
               - Member
+              - Computer Science Graduate Admission
+            meta:
+              - Jan 2027 - Aug 2027
+          - content:
+              - Member
               - Computer Science Undergraduate Curriculum
             meta:
-              - 2025 - 2026
+              - Sep 2025 - Aug 2026
           - content:
               - Member
               - Computer Science Web Presence
             meta:
-              - 2025 - 2026
+              - Sep 2025 - Aug 2026
           - content:
               - Chair
               - Computer Science Graduate Recruiting
             meta:
-              - 2024 - 2025
+              - Sep 2024 - Aug 2025
           - content:
               - Member
               - Computer Science Web Presence
             meta:
-              - 2024 - 2025
+              - Sep 2024 - Aug 2025
           - content:
               - Member
               - Computer Science Colloquium
             meta:
-              - 2024 - 2025
+              - Sep 2024 - Aug 2025
           - content:
               - Member
               - Computer Science Graduate Recruiting
             meta:
-              - 2023 - 2024
+              - Sep 2023 - Aug 2024
           - content:
               - Member
               - Computer Science Web Presence
             meta:
-              - 2023 - 2024
+              - Sep 2023 - Aug 2024
           - content:
               - Member
               - Computer Science Colloquium
             meta:
-              - 2023 - 2024
+              - Sep 2023 - Aug 2024
           - content:
               - Chair
               - Computer Science Web Presence
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Member
               - Data Science Faculty Recruitment
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Member
               - Computer Science Colloquium
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Member 
               - Computer Science Graduate Admission
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Member
               - Computer Science Graduate Recruiting
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Member
               - Computer Science System
             meta:
-              - 2022 - 2023
+              - Sep 2022 - Aug 2023
           - content:
               - Member
               - Computer Science Web Presence
             meta:
-              - 2021 - 2022
+              - Sep 2021 - Aug 2022
           - content:
               - Member
               - Computer Science Curriculum
             meta:
-              - 2021 - 2022
+              - Sep 2021 - Aug 2022
