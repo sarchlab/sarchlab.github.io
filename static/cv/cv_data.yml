@@ -998,6 +998,11 @@ sections:
         condensed: true
         entries:
           - content:
+              - CDSP Representative
+              - Faculty Research Committee
+            meta:
+              - Jan 2027 - Jun 2028
+          - content:
               - Member
               - Generative AI University Teaching & Learning Project (UTLP)
             meta:
