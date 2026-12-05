@@ -954,63 +954,75 @@ sections:
       #         - Supported national recruitment effort targeting prospective MS and PhD candidates
       #       meta:
       #         - 11/9/2024
-      - id: serviceWmAdvisingEntries
-        title: Undergraduate Advising
-        condensed: true
-        entries:
-          - content:
-              - Pre-Major Advisor
-              - 7 students per year (Sep 2024 - Aug 2026)
-              - 8 students (Sep 2023 - Aug 2024)
-              - 10 students (Sep 2022 - Aug 2023)
-              - 6 students (Sep 2021 - Aug 2022)
-          - content:
-              - CS Major Advisor
-              - 4 students (Sep 2023 - Aug 2024)
-              - 2 students (Sep 2022 - Aug 2023)
-      - id: serviceWmUniversityEntries
-        title: University-Wide Committees
+      - id: serviceWmAppointments
+        title: Ongoing and Upcoming Appointments
         condensed: true
         entries:
           - content:
               - Faculty Research Committee
-              - CDSP Representative (Jan 2027 - Jun 2028)
+              - CDSP Representative · Jan 2027 - Jun 2028
           - content:
               - Research Computing Advisory Committee
-              - Member (Sep 2022 - Present)
+              - Member · Sep 2022 - Present
           - content:
-              - Generative AI University Teaching & Learning Project (UTLP)
-              - Member (Sep 2023 - Aug 2024)
-          - content:
-              - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
-              - Member (Sep 2021 - Aug 2023)
-      - id: serviceWmDepartmentEntries
-        title: Department-Level Committees
+              - Computer Science Graduate Admission
+              - Member · Jan 2027 - Aug 2027
+      - id: serviceWm2025
+        title: Sep 2025 - Aug 2026
         condensed: true
         entries:
           - content:
-              - Computer Science Graduate Admission
-              - Member (Jan 2027 - Aug 2027, Sep 2022 - Aug 2023)
+              - Undergraduate Advising
+              - Pre-Major Advisor (7 students)
           - content:
-              - Computer Science Undergraduate Curriculum
-              - Member (Sep 2025 - Aug 2026)
+              - Department-Level Committees
+              - Computer Science Undergraduate Curriculum · Computer Science Web Presence
+      - id: serviceWm2024
+        title: Sep 2024 - Aug 2025
+        condensed: true
+        entries:
           - content:
-              - Computer Science Web Presence
-              - Member (Sep 2023 - Aug 2026, Sep 2021 - Aug 2022)
-              - Chair (Sep 2022 - Aug 2023)
+              - Undergraduate Advising
+              - Pre-Major Advisor (7 students)
           - content:
-              - Computer Science Graduate Recruiting
-              - Chair (Sep 2024 - Aug 2025)
-              - Member (Sep 2022 - Aug 2024)
+              - Department-Level Committees
+              - Computer Science Graduate Recruiting (Chair) · Computer Science Web Presence · Computer Science Colloquium
+      - id: serviceWm2023
+        title: Sep 2023 - Aug 2024
+        condensed: true
+        entries:
           - content:
-              - Computer Science Colloquium
-              - Member (Sep 2022 - Aug 2025)
+              - Undergraduate Advising
+              - CS Major Advisor (4 students) · Pre-Major Advisor (8 students)
           - content:
-              - Data Science Faculty Recruitment
-              - Member (Sep 2022 - Aug 2023)
+              - University-Wide Committees
+              - Generative AI University Teaching & Learning Project (UTLP)
           - content:
-              - Computer Science System
-              - Member (Sep 2022 - Aug 2023)
+              - Department-Level Committees
+              - Computer Science Graduate Recruiting · Computer Science Web Presence · Computer Science Colloquium
+      - id: serviceWm2022
+        title: Sep 2022 - Aug 2023
+        condensed: true
+        entries:
           - content:
-              - Computer Science Curriculum
-              - Member (Sep 2021 - Aug 2022)
+              - Undergraduate Advising
+              - CS Major Advisor (2 students) · Pre-Major Advisor (10 students)
+          - content:
+              - University-Wide Committees
+              - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
+          - content:
+              - Department-Level Committees
+              - Computer Science Web Presence (Chair) · Data Science Faculty Recruitment · Computer Science Colloquium · Computer Science Graduate Admission · Computer Science Graduate Recruiting · Computer Science System
+      - id: serviceWm2021
+        title: Sep 2021 - Aug 2022
+        condensed: true
+        entries:
+          - content:
+              - Undergraduate Advising
+              - Pre-Major Advisor (6 students)
+          - content:
+              - University-Wide Committees
+              - S. Laurie Sanderson Awards for Excellence in Undergraduate Mentoring Committee
+          - content:
+              - Department-Level Committees
+              - Computer Science Web Presence · Computer Science Curriculum
