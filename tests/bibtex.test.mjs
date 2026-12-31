@@ -72,3 +72,9 @@ test('export VIS journal citations without changing their CV categories', () => 
     )
     assert.match(bibtex(paper('triosim')), /pages = \{1524--1538\}/)
 })
+
+test('a volume followed by a year and article ID has no issue or page range', () => {
+    const citation = bibtex(paper('ai-practices'))
+    assert.match(citation, /volume = \{8\}/)
+    assert.doesNotMatch(citation, /number =|pages =/)
+})

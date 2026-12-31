@@ -23,15 +23,22 @@
 
     let menuButton: HTMLButtonElement
     let themeButton: HTMLButtonElement
+    let firstThemeOption: HTMLButtonElement
+
+    async function setThemeOpen(open: boolean) {
+        themeOpen = open
+        await tick()
+        const target = open ? firstThemeOption : themeButton
+        target.focus()
+    }
 
     async function closeOnEscape(event: KeyboardEvent) {
         if (event.key !== 'Escape' || (!menuOpen && !themeOpen)) return
         event.preventDefault()
-        const trigger = themeOpen ? themeButton : menuButton
-        if (themeOpen) themeOpen = false
-        else menuOpen = false
+        if (themeOpen) return setThemeOpen(false)
+        menuOpen = false
         await tick()
-        trigger.focus()
+        menuButton.focus()
     }
 
     afterNavigate(() => {
@@ -84,7 +91,7 @@
                 console.error('Unknown theme: ' + theme)
         }
 
-        themeOpen = false
+        setThemeOpen(false)
     }
 </script>
 
@@ -162,7 +169,7 @@
                 id="theme-option-btn"
                 aria-label="Choose color theme"
                 class:hidden={themeOpen}
-                on:click={() => (themeOpen = true)}
+                on:click={() => setThemeOpen(true)}
             >
                 {@html feather.icons['sun'].toSvg({
                     width: 18,
@@ -175,6 +182,7 @@
                 class:flex={themeOpen}
             >
                 <button
+                    bind:this={firstThemeOption}
                     class="theme-option"
                     on:click={() => selectTheme('Light')}
                 >

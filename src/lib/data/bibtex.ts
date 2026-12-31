@@ -55,13 +55,12 @@ export function bibtex(p: Publication) {
         )
 
     const info = p.identification_information ?? ''
-    // Volume(issue) and volume, issue (year) both occur in the catalog.
-    const issue = info.match(/^(\d+)(?:\((\d+)\)|,\s*(\d+)\b)/)
-    if (issue) {
-        fields.push(
-            'volume = {' + issue[1] + '}',
-            'number = {' + (issue[2] ?? issue[3]) + '}'
-        )
+    // Volume(issue), volume, issue (year), and volume (year) occur in the catalog.
+    const volume = info.match(/^(\d+)(?:\((\d+)\)|,\s*(\d+)\b|\s+\(\d{4}\))/)
+    if (volume) {
+        fields.push('volume = {' + volume[1] + '}')
+        const issue = volume[2] ?? volume[3]
+        if (issue) fields.push('number = {' + issue + '}')
     }
     const pages = info.match(/(?:^|,\s*)(\d+)[–-](\d+)\.?$/)
     if (pages) fields.push('pages = {' + pages[1] + '--' + pages[2] + '}')
