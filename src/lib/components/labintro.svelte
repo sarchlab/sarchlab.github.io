@@ -1,46 +1,181 @@
 <script>
-    import ResearchInterests from './research_interests.svelte'
-
-    import Sponsor from './sponsor.svelte'
+    import { ArrowDown, ArrowDownRight } from 'lucide-svelte'
 </script>
 
-<h1 class="sec-title">HUSCARL</h1>
-
-<p class="mt-2 text-sm">
-    HUSCARL (Human-Centered System & Computer Architecture Lab), formerly known
-    as the Scalable Architecture Lab, is a research lab in the Computer Science
-    Department at William & Mary. HUSCARL is led by Dr.
-    <a href="/syifan">Yifan Sun</a>. HUSCARL believes that computer systems and
-    chips are designed by humans and for humans. HUSCARL bridges HCI and data
-    visualization with chip design,
-    building open-source simulators, visualization tools, and AI agents that
-    help humans understand computer architectures and make architectures serve
-    humans better.
-</p>
-
-<h2 class="sec-title">Join HUSCARL</h2>
-
-<p>
-    If you are interested in joining HUSCARL, either as a Ph.D. student,
-    master's student, undergraduate researcher, or research intern, you can
-    contact Yifan Sun by sending an email to
-    <a href="mailto:profyifansun@gmail.com">profyifansun@gmail.com</a>.
-</p>
-
-<ResearchInterests />
-
-<h2 class="sec-title">Sponsors</h2>
-
-<div
-    class="flex flex-row flex-wrap gap-6 items-center justify-center md:justify-start"
->
-    <Sponsor img="NSF_logo.png" name="U.S. National Science Foundation" />
-    <Sponsor
-        img="AMD_Logo.svg.png"
-        name="Advanced Micro Devices"
-        invertInDark={true}
-    />
-</div>
+<header>
+    <div class="intro">
+        <div>
+            <div class="affiliation">
+                William &amp; Mary · Computer Science
+            </div>
+            <h1>
+                HUSCARL
+                <span
+                    >Human-Centered System <br />&amp; Computer Architecture
+                    Lab</span
+                >
+            </h1>
+            <p>
+                We believe computer systems and chips are designed
+                <strong>by humans and for humans</strong>. Led by Dr.&nbsp;<a
+                    href="/syifan">Yifan&nbsp;Sun</a
+                >, we bring human-computer interaction and data visualization
+                to chip design through open-source simulators, visualization
+                tools, and AI agents.
+            </p>
+            <div class="actions">
+                <a href="#research">Explore research <ArrowDown size={18} /></a
+                >
+                <a href="#join">Join HUSCARL <ArrowDownRight size={18} /></a>
+            </div>
+        </div>
+        <img
+            src="/research/huscarl-trace.webp"
+            width="1536"
+            height="1024"
+            alt="A researcher following an execution trace that flows out of her screen"
+            fetchpriority="high"
+        />
+    </div>
+</header>
 
 <style>
+    header {
+        background: var(--wash);
+        border-block: 1px solid var(--rule);
+    }
+
+    .intro {
+        width: var(--measure);
+        margin: auto;
+        display: grid;
+        grid-template-columns: 51% 47%;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: clamp(2.5rem, 3.6vw, 4rem);
+    }
+
+    .affiliation {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--primary);
+        text-transform: uppercase;
+        font-size: clamp(0.7rem, 1vw, 0.82rem);
+        letter-spacing: 0.12em;
+        font-weight: 650;
+    }
+
+    .affiliation::before {
+        content: '';
+        width: 2rem;
+        height: 3px;
+        background: var(--amber);
+    }
+
+    h1 {
+        margin-block: 1rem 1.1rem;
+        font-size: clamp(3.5rem, 6.4vw, 5.75rem);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-weight: 760;
+    }
+
+    h1 span {
+        display: block;
+        margin-top: 0.7rem;
+        font-size: clamp(1.38rem, 2.1vw, 1.875rem);
+        font-weight: 550;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+
+    p {
+        max-width: 57ch;
+        text-wrap: pretty;
+        font-size: clamp(1rem, 1.27vw, 1.125rem);
+        line-height: 1.6;
+        color: var(--copy);
+    }
+
+    strong {
+        color: var(--primary);
+        font-weight: 650;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.875rem;
+        margin-top: 1.75rem;
+    }
+
+    .actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 0.8rem 1.25rem;
+        border-radius: 0.5rem;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        text-decoration: none;
+        font-size: 0.96rem;
+        font-weight: 620;
+        transition:
+            transform 150ms,
+            box-shadow 150ms;
+    }
+
+    .actions a[href='#join'] {
+        background: var(--amber);
+        color: var(--ocean);
+    }
+
+    .actions a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 0 rgb(33 158 188 / 30%);
+    }
+
+    @media (max-width: 900px) {
+        .intro {
+            grid-template-columns: 1fr;
+            row-gap: clamp(2rem, 11vw - 1rem, 5rem);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 14vw, 4.6rem);
+        }
+
+        img {
+            width: min(100%, 26rem);
+            justify-self: start;
+        }
+    }
+
+    @media (max-width: 560px) {
+        h1 span {
+            font-size: clamp(1.125rem, 5vw, 1.38rem);
+        }
+
+        .actions {
+            gap: 0.55rem;
+        }
+
+        .actions a {
+            flex: auto;
+            font-size: 0.875rem;
+            padding-inline: 0.65rem;
+            gap: 0.35rem;
+        }
+
+        .affiliation {
+            letter-spacing: 0.08em;
+            gap: 0.5rem;
+        }
+
+        .affiliation::before {
+            width: 1.2rem;
+        }
+    }
 </style>

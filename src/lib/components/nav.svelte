@@ -1,40 +1,50 @@
 <script lang="ts">
     import feather from 'feather-icons'
-    import { onMount } from 'svelte'
+    import { onMount, tick } from 'svelte'
     import { page } from '$app/stores'
     import '$src/app.css'
-    import { browser } from '$app/environment'
+    import { afterNavigate } from '$app/navigation'
 
     export let logoLink = ''
+    export let logoAlt = 'Home'
     export let logoImg = ''
     // Optional dark-mode variant of the logo image. Shown instead of
     // logoImg when the dark theme is active.
     export let logoImgDark = ''
     export let logoText = ''
+    export let hasNews = false
     export let navItems = Array<{
         name: string
         link: string
     }>()
 
-    onMount(() => {
-        pageInit()
-    })
+    let menuOpen = false
+    let themeOpen = false
 
-    page.subscribe(() => {
-        highlightNavItem()
-    })
+    let menuButton: HTMLButtonElement
+    let themeButton: HTMLButtonElement
 
-    function pageInit() {
-        highlightNavItem()
-
-        window
-            .matchMedia('(prefers-color-scheme: dark)')
-            .addEventListener('change', (e) => {
-                changeTheme()
-            })
-
-        changeTheme()
+    async function closeOnEscape(event: KeyboardEvent) {
+        if (event.key !== 'Escape' || (!menuOpen && !themeOpen)) return
+        event.preventDefault()
+        const trigger = themeOpen ? themeButton : menuButton
+        if (themeOpen) themeOpen = false
+        else menuOpen = false
+        await tick()
+        trigger.focus()
     }
+
+    afterNavigate(() => {
+        menuOpen = false
+        themeOpen = false
+    })
+
+    onMount(() => {
+        const system = window.matchMedia('(prefers-color-scheme: dark)')
+        system.addEventListener('change', changeTheme)
+        changeTheme()
+        return () => system.removeEventListener('change', changeTheme)
+    })
 
     function changeTheme() {
         const userPref = localStorage.getItem('theme')
@@ -56,42 +66,6 @@
         }
     }
 
-    function highlightNavItem() {
-        if (!browser) return
-
-        const navItems = document.getElementsByClassName('nav-item')
-        for (let i = 0; i < navItems.length; i++) {
-            navItems[i].classList.remove('highlight')
-        }
-
-        const path = window.location.pathname
-        const pathTokens = path.split('/')
-        const pageName = pathTokens[pathTokens.length - 1]
-
-        const itemID = 'nav-' + pageName
-        const item = document.getElementById(itemID)
-
-        if (item) {
-            item.classList.add('highlight')
-        }
-    }
-
-    function toggleMenu() {
-        const fold = document.getElementById('nav-fold')!
-        fold.classList.toggle('hidden')
-        fold.classList.toggle('flex')
-    }
-
-    function toggleThemeOption() {
-        const options = document.getElementById('theme-options')!
-        options.classList.toggle('hidden')
-        options.classList.toggle('flex')
-
-        const btn = document.getElementById('theme-option-btn')!
-        btn.classList.toggle('hidden')
-        btn.classList.toggle('flex')
-    }
-
     function selectTheme(theme: string) {
         switch (theme) {
             case 'Light':
@@ -110,23 +84,24 @@
                 console.error('Unknown theme: ' + theme)
         }
 
-        toggleThemeOption()
+        themeOpen = false
     }
 </script>
 
+<svelte:window on:keydown={closeOnEscape} />
 <nav>
     <div class="nav-container">
         {#if logoImg != ''}
             <a href={logoLink}>
                 <img
                     src={logoImg}
-                    alt="logo"
+                    alt={logoAlt}
                     class="logo {logoImgDark != '' ? 'dark:hidden' : ''}"
                 />
                 {#if logoImgDark != ''}
                     <img
                         src={logoImgDark}
-                        alt="logo"
+                        alt={logoAlt}
                         class="logo hidden dark:block"
                     />
                 {/if}
@@ -136,53 +111,69 @@
         {/if}
 
         <button
+            bind:this={menuButton}
             id="menu-toggle-btn"
             class=" justify-end md:hidden"
             aria-label="Toggle navigation menu"
-            on:click={toggleMenu}
+            aria-expanded={menuOpen}
+            aria-controls="nav-fold"
+            on:click={() => (menuOpen = !menuOpen)}
         >
             {@html feather.icons['menu'].toSvg()}
         </button>
 
         <div
             id="nav-fold"
-            class="nav-fold hidden items-center text-foreground"
+            class="nav-fold items-center text-foreground"
+            class:hidden={!menuOpen}
+            class:flex={menuOpen}
         >
             <div id="nav-menu-list">
                 {#each navItems as item}
                     <div
                         id="nav-{item.name.toLowerCase()}"
-                        class="nav-item highlight"
+                        class="nav-item"
+                        class:highlight={$page.url.pathname === item.link}
                     >
-                        <a href={item.link}> {item.name} </a>
+                        <a
+                            href={item.link}
+                            aria-current={$page.url.pathname === item.link
+                                ? 'page'
+                                : undefined}>{item.name}</a
+                        >
                     </div>
                 {/each}
-
-                <!-- <div id="nav-people" class="nav-item highlight">
-                    <a href="/people"> People </a>
-                </div>
-                <div id="nav-publication" class="nav-item">
-                    <a href="/publication"> Publication </a>
-                </div>
-                <div id="nav-software" class="nav-item">
-                    <a href="/software"> Software </a>
-                </div>
-                <div id="nav-news" class="nav-item">
-                    <a href="/news"> News </a>
-                </div> -->
+                {#if hasNews}
+                    <div class="nav-item news-nav">
+                        <a
+                            href="/news"
+                            aria-current={$page.url.pathname === '/news'
+                                ? 'page'
+                                : undefined}>News</a
+                        >
+                    </div>
+                {/if}
             </div>
 
             <button
+                bind:this={themeButton}
+                aria-expanded={themeOpen}
+                aria-controls="theme-options"
                 id="theme-option-btn"
                 aria-label="Choose color theme"
-                on:click={toggleThemeOption}
+                class:hidden={themeOpen}
+                on:click={() => (themeOpen = true)}
             >
                 {@html feather.icons['sun'].toSvg({
                     width: 18,
                     height: 18,
                 })}
             </button>
-            <div id="theme-options" class="hidden">
+            <div
+                id="theme-options"
+                class:hidden={!themeOpen}
+                class:flex={themeOpen}
+            >
                 <button
                     class="theme-option"
                     on:click={() => selectTheme('Light')}

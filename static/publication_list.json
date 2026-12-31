@@ -1,5 +1,6 @@
 [
     {
+        "id": "zeonica",
         "title": "Zeonica: A Unified Cycle-Level Simulation Substrate for Spatial Architectures",
         "authors": "Yijia Shi (co-first author), Bohan Cui (co-first author), Shangkun Li, Yuchao Su, Shiran Guo, Ying Li, Cheng Tan, Wei Zhang, Yifan Sun",
         "venue": "HPCA 2027",
@@ -10,6 +11,7 @@
         "venue_full": "33rd IEEE International Symposium on High-Performance Computer Architecture"
     },
     {
+        "id": "tritonparse",
         "title": "TritonParse: Multi-IR Provenance and Reproducible Debugging for Triton Kernel Compilation",
         "authors": "Ying Li (co-first author), Yueming Hao (co-first author), David Berard, Xu Zhao, Barney Huang, Wenyuan Chi, Agron Tsai, Prithvi Patel, Srivatsan Ramesh, Manman Ren, Hongtao Yu, James Wu, Dan Zimmerman, Nicholas J Riasanovsky, Adam Mainz, Bert Maher, Peiying Hua, Daohang Shi, Taylor Robie, Yuanwei Fang, Shuofei Zhu, Shangdi Yu, Nikhil Patel, Bin Bao, Yang Chen, Jan Szczepaniec, Haishan Zhu, Patrick Li, Shane Nay, Adnan Aziz, Bill Yoshimi, Alexey Loginov, Yifan Sun",
         "venue": "ASPLOS 2027",
@@ -26,6 +28,7 @@
         "venue_full": "International Conference on Architectural Support for Programming Languages and Operating Systems"
     },
     {
+        "id": "mixing-models",
         "title": "Mixing Models for Enhanced Robustness",
         "authors": "Chris Thames, Yifan Sun",
         "venue": "AIxSET 2026",
@@ -39,6 +42,7 @@
         "note": "Short paper."
     },
     {
+        "id": "visualize-the-invisible",
         "title": "Visualize the Invisible: Exposing Causal Layers in GPU Performance Analysis through Milestone Abstractions",
         "authors": "Yuanhuan Deng, Katherine E. Isaacs, Yifan Sun",
         "venue": "IEEE VIS 2026",
@@ -64,6 +68,7 @@
         "acceptance_comment": "Acceptance Rate: 145/591 (~24.5%)"
     },
     {
+        "id": "ai-in-class",
         "title": "禁、改、用、教：大学课堂应对AI的四个阶段",
         "authors": "孙轶凡",
         "venue": "《留学》",
@@ -78,6 +83,7 @@
         "note": "In English: Yifan Sun, \"Ban, Revise, Use, Teach: Four Stages of the University Classroom's Response to AI,\" Studying Abroad Magazine."
     },
     {
+        "id": "archsim",
         "title": "ArchSim: Computer Architecture Simulation as a Service",
         "authors": "Sabila Al Jannat, Wenhan Lyu, Le Khanh Trinh Mai, Huizhi Zhao, Zhuoyan Zheng, Katherine E. Isaacs, Yifan Sun",
         "venue": "arXiv",
@@ -97,6 +103,7 @@
         "identification_information": "2607.12359."
     },
     {
+        "id": "thebotcompany",
         "title": "TheBotCompany: Self-Organizing Multi-Agent Systems for Continuous Software Development",
         "authors": "Wenhan Lyu, Yue Xiao, Yixuan Zhang, Yifan Sun",
         "venue": "ASE 2026",
@@ -117,6 +124,7 @@
         "acceptance_comment": "Acceptance Rate: 115/1236 (~9.3%)"
     },
     {
+        "id": "akita",
         "title": "Akita: A High Usability Simulation Framework for Computer Architecture",
         "authors": "Sabila Al Jannat, Ying Li, Mengyang He, Xuzhong Wang, Huizhi Zhao, Jingxiang Sun, Daoxuan Xu, Enze Xu, Yifan Sun",
         "venue": "arXiv",
@@ -136,6 +144,7 @@
         "identification_information": "2604.28073."
     },
     {
+        "id": "ripple",
         "title": "RIPPLE: Ring-based Page Prefetching and Layered Translation for Wafer-Scale GPUs",
         "authors": "Daoxuan Xu, Ying Li, Jie Ren, Yifan Sun",
         "venue": "GPGPU 2026",
@@ -148,6 +157,7 @@
         "venue_full": "18th Workshop on General Purpose Processing Using GPUs"
     },
     {
+        "id": "gpu-cloud-lottery",
         "title": "Did You Win the GPU Cloud Lottery? Benchmarking from TFLOPS to Tokens/$",
         "authors": "Platon Slynko, Jay Lu, Jason Cornick, Laksh Sharma, Shou-Kai Cheng, Benjamin Cornick, Arthur O. Dias dos Santos, Caique Sobral, Carmen Li, Daoxuan Xu, Xinxin Mei, Yifan Sun",
         "venue": "GPGPU 2026",
@@ -166,6 +176,7 @@
         "venue_full": "18th Workshop on General Purpose Processing Using GPUs"
     },
     {
+        "id": "designing-ai-peers",
         "title": "Designing AI Peers for Collaborative Mathematical Problem Solving with Middle School Students: A Participatory Design Study",
         "authors": "Wenhan Lyu, Yimeng Wang, Murong Yue, Yifan Sun, Jennifer Suh, Meredith Kier, Ziyu Yao, Yixuan Zhang",
         "venue": "CHI 2026",
@@ -183,6 +194,7 @@
         "acceptance_comment": "Acceptance Rate: 1705/6730 (~25.3%)"
     },
     {
+        "id": "hdpat",
         "title": "HDPAT: Hierarchical Distributed Page Address Translation for Wafer-Scale GPUs",
         "authors": "Daoxuan Xu, Ying Li, Yuwei Sun, Jie Ren, Yifan Sun",
         "venue": "HPCA 2026",
@@ -200,6 +212,7 @@
         "acceptance_comment": "Acceptance Rate: 119/602 (~19.8%)"
     },
     {
+        "id": "quco",
         "title": "QuCo: Efficient and Flexible Hardware-Driven Automatic Configuration of Tile Transfers in GPUs",
         "authors": "Nicolas Meseguer, Daoxuan Xu, Yifan Sun, Michael Pellauer, José L. Abellán, Manuel E. Acacio",
         "venue": "HPCA 2026",
@@ -209,7 +222,7 @@
             {
                 "icon": "/file_outline.svg",
                 "link": "https://ieeexplore.ieee.org/document/11408440",
-                "text": "PDF"
+                "text": "Article"
             }
         ],
         "type": "conference",
@@ -217,6 +230,7 @@
         "acceptance_comment": "Acceptance Rate: 119/602 (~19.8%)"
     },
     {
+        "id": "amd-gpu-programming",
         "title": "AMD GPU编程：基于ROCm/HIP的架构、工具链和开发流程",
         "authors": "过敏意、孙世轩、陈鑫宇、孙轶凡 编著",
         "venue": "清华大学出版社",
@@ -229,6 +243,7 @@
         "note": "In English: AMD GPU Programming: Architecture, Toolchain, and Development Workflow with ROCm/HIP, by Minyi Guo, Shixuan Sun, Xinyu Chen, and Yifan Sun. Tsinghua University Press, 2026."
     },
     {
+        "id": "resilience",
         "title": "告别内卷焦虑：走出内耗，重塑韧性",
         "authors": "R. Kelly Crace, Robert L. Crace 著；孙轶凡、张轶轩 译",
         "venue": "机械工业出版社",
@@ -243,6 +258,7 @@
         "note": "In English: Chinese translation of Authentic Excellence: Flourishing and Resilience in a Relentless World, by R. Kelly Crace and Robert L. Crace; translated by Yifan Sun and Yixuan Zhang. China Machine Press, Mar. 2026."
     },
     {
+        "id": "acta",
         "title": "ACTA: Automatic Configuration of the Tensor Memory Accelerator for High-End GPUs.",
         "authors": "Nicolás Meseguer, Yifan Sun, Michael Pellauer, José L. Abellán, Manuel E. Acacio",
         "venue": "GPGPU 2025",
@@ -261,6 +277,7 @@
         "venue_full": "17th Workshop on General Purpose Processing Using GPU"
     },
     {
+        "id": "exploring-wafer",
         "title": "Exploring the Wafer-Scale GPUs",
         "authors": "Daoxuan Xu, Le Xu, Jie Ren, Yifan Sun",
         "venue": "GPGPU 2025",
@@ -279,6 +296,7 @@
         "venue_full": "17th Workshop on General Purpose Processing Using GPUs"
     },
     {
+        "id": "hip-2e",
         "title": "Accelerated Computing with HIP, 2nd Edition",
         "authors": "Yifan Sun, Sabila Al Jannat, Trinayan Baruah, David Kaeli",
         "venue": "Book",
@@ -292,6 +310,7 @@
         "identification_information": "ISBN: 979-8218107444."
     },
     {
+        "id": "luthier",
         "title": "Luthier: A Dynamic Binary Instrumentation Framework Targeting AMD GPUs",
         "authors": "Matin Raayai Ardakani, Andrew Nguyen, Ivan Rosales, Daoxuan Xu, Yuwei Sun, Yifan Sun, David Kaeli, Norm Rubin",
         "venue": "ISPASS 2025",
@@ -303,7 +322,7 @@
             {
                 "icon": "/file_outline.svg",
                 "link": "https://doi.org/10.1109/ISPASS64960.2025.00022",
-                "text": "PDF"
+                "text": "DOI"
             }
         ],
         "type": "conference",
@@ -313,6 +332,7 @@
         "acceptance_comment": "Acceptance Rate: 28/99 (~28%)"
     },
     {
+        "id": "netcrafter",
         "title": "NetCrafter: Tailoring Network Traffic for Non-Uniform Bandwidth Multi-GPU Systems",
         "authors": "Amel Fatima, Yang Yang, Yifan Sun, Rachata Ausavarungnirun, Adwait Jog",
         "venue": "ISCA 2025",
@@ -324,7 +344,7 @@
             {
                 "icon": "/file_outline.svg",
                 "link": "https://dl.acm.org/doi/10.1145/3695053.3731040",
-                "text": "PDF"
+                "text": "DOI"
             }
         ],
         "type": "conference",
@@ -334,6 +354,7 @@
         "acceptance_comment": "Acceptance Rate: 132/570 (~23.2%)"
     },
     {
+        "id": "lazygpu",
         "title": "The Sparsity-Aware LazyGPU Architecture",
         "authors": "Changxi Liu, Miao Yu, Yifan Sun, Trevor E. Carlson",
         "venue": "ISCA 2025",
@@ -355,6 +376,7 @@
         "acceptance_comment": "Acceptance Rate: 132/570 (~23.2%)"
     },
     {
+        "id": "triosim",
         "title": "TrioSim: A Lightweight Simulator for Large-Scale DNN Workloads on Multi-GPU Systems",
         "authors": "Ying Li, Yuhui Bao, Gongyu Wang, Xinxin Mei, Pranav Vaid, Anandaroop Ghosh, Adwait Jog, Darius Bunandar, Ajay Joshi, Yifan Sun",
         "venue": "ISCA 2025",
@@ -381,6 +403,7 @@
         "acceptance_comment": "Acceptance Rate: 132/570 (~23.2%)"
     },
     {
+        "id": "ai-practices",
         "title": "Understanding the Practices, Perceptions, and (Dis)Trust of Generative AI among Instructors: A Mixed-methods Study in the U.S. Higher Education",
         "authors": "Wenhan Lyu, Shuang Zhang, Tingting (Rachel) Chung, Yifan Sun, Yixuan Zhang",
         "venue": "CEAI",
@@ -401,6 +424,7 @@
         "doi": "https://doi.org/10.1016/j.caeai.2025.100383"
     },
     {
+        "id": "pair-programming",
         "title": "Will Your Next Pair Programming Partner Be Human? An Empirical Evaluation of Generative AI as a Collaborative Teammate in a Semester-Long Classroom Setting",
         "authors": "Wenhan Lyu, Yimeng Wang, Yifan Sun, Yixuan Zhang",
         "venue": "L@S 2025",
@@ -422,6 +446,7 @@
         "acceptance_comment": "Acceptance Rate: 18/84 (~21.4%)"
     },
     {
+        "id": "daisenbot",
         "title": "DaisenBot: Human-AI Collaboration in GPU Performance Analysis with Multi-Modal AI Assistant",
         "authors": "Enze Xu, Jeremy Coonley, Daoxuan Xu, Yifan Sun",
         "venue": "CAMS 2025",
@@ -440,6 +465,7 @@
         "venue_full": "The 3rd Workshop on Computer Architecture Modeling and Simulation"
     },
     {
+        "id": "ai-survey",
         "title": "A Survey of Artificial Intelligence Approaches to Safety and Mission-Critical Systems",
         "authors": "Chris Thames, Yifan Sun",
         "year": 2024,
@@ -451,13 +477,14 @@
             {
                 "icon": "/file_outline.svg",
                 "link": "https://ieeexplore.ieee.org/document/10550712",
-                "text": "PDF"
+                "text": "Article"
             }
         ],
         "type": "workshop",
         "venue_full": "24th Integrated Communications, Navigation and Surveillance Conference"
     },
     {
+        "id": "hip-ru-2e",
         "title": "ВЫСОКОПРОИЗВОДИТЕЛЬНЫЕ ВЫЧИСЛЕНИЯ С ПОМОЩЬЮ HIP, 2nd Russian Edition",
         "authors": "Yifan Sun, Sabila Al Jannat, Trinayan Baruah, David Kaeli",
         "year": 2026,
@@ -475,6 +502,7 @@
         "note": "In English: Accelerated Computing with HIP. Second Russian edition, revised and expanded."
     },
     {
+        "id": "hip-ru",
         "title": "ВЫСОКОПРОИЗВОДИТЕЛЬНЫЕ ВЫЧИСЛЕНИЯ С ПОМОЩЬЮ HIP",
         "authors": "Yifan Sun, Trinayan Baruah, David Kaeli",
         "year": 2024,
@@ -489,6 +517,7 @@
         "day": 1
     },
     {
+        "id": "evaluating-llms",
         "title": "Evaluating the Effectiveness of LLMs in Introductory Computer Science Education: A Semester-Long Field Study",
         "authors": "Wenhan Lyu, Yimeng Wang, Tingting (Rachel) Chung, Yifan Sun, Yixuan Zhang",
         "venue": "L@S 2024",
@@ -510,6 +539,7 @@
         "day": 18
     },
     {
+        "id": "raindrops",
         "title": "Impact of Raindrops on Camera-Based Detection in Software-Defined Vehicles",
         "authors": "Yichen Luo, Daoxuan Xu, Gang Zhou, Yifan Sun, Sidi Lu",
         "venue": "MOST 2024",
@@ -530,6 +560,7 @@
         "day": 2
     },
     {
+        "id": "akitartm",
         "title": "Looking into the Black Box: Monitoring Computer Architecture Simulations in Real-Time with AkitaRTM",
         "authors": "Ali Mosallaei, Katherine Isaacs, Yifan Sun",
         "venue": "MICRO 2024",
@@ -550,6 +581,7 @@
         "day": 26
     },
     {
+        "id": "regression",
         "title": "A Regression-based Model for End-to-End Latency Prediction for DNN Execution on GPUs",
         "authors": "Ying Li, Yifan Sun, Adwait Jog",
         "year": 2023,
@@ -559,7 +591,7 @@
             {
                 "icon": "/file_outline.svg",
                 "link": "https://ieeexplore.ieee.org/document/10158155",
-                "text": "PDF"
+                "text": "Article"
             }
         ],
         "type": "workshop",
@@ -568,6 +600,7 @@
         "day": 1
     },
     {
+        "id": "path-forward",
         "title": "Path Forward Beyond Simulators: Fast and Accurate GPU Execution Time Prediction for DNN Workloads",
         "authors": "Ying Li, Yifan Sun, Adwait Jog",
         "venue": "MICRO 2023",
@@ -589,6 +622,7 @@
         "day": 28
     },
     {
+        "id": "photon",
         "title": "Photon: A Fine-grained Sampled Simulation Methodology for GPU Workloads",
         "authors": "Changxi Liu, Yifan Sun, Trevor E. Carlson",
         "venue": "MICRO 2023",
@@ -610,6 +644,7 @@
         "day": 28
     },
     {
+        "id": "tracesim",
         "title": "TraceSim: a Lightweight Simulator for Large-Scale DNN Workloads on Multi-GPU Systems",
         "authors": "Ying Li, Yuhui Bao, Pranav Vaid, Gongyu Wang, Adwait Jog, Darius Bunandar, Ajay Joshi, Yifan Sun",
         "year": 2023,
@@ -622,6 +657,7 @@
         "day": 1
     },
     {
+        "id": "noc-visualization",
         "title": "Visual Exploratory Analysis for Designing Large-Scale Network-on-Chip Architectures: A Domain Expert-Led Design Study",
         "authors": "Shaoyu Wang (co-first author), Hang Yan (co-first author), Katherine E. Isaacs, Yifan Sun",
         "venue": "TVCG",
@@ -642,6 +678,7 @@
         "day": 28
     },
     {
+        "id": "trust",
         "title": "What Do We Mean When We Talk about Trust in Social Media? A Systematic Review",
         "authors": "Yixuan Zhang, Joseph D Gaggiano, Nutchanon Yongsatianchot, Nurul M Suhaimi, Miso Kim, Yifan Sun, Jacqueline Griffin, and Andrea G Parker",
         "year": 2023,
@@ -663,6 +700,7 @@
         "day": 23
     },
     {
+        "id": "hip",
         "title": "Accelerated Computing with HIP",
         "authors": "Yifan Sun, Trinayan Baruah, David Kaeli",
         "venue": "Book",
@@ -676,6 +714,7 @@
         "day": 1
     },
     {
+        "id": "navisim",
         "title": "NaviSim: A Highly Accurate GPU Simulator for AMD RDNA GPUs",
         "authors": "Yuhui Bao, Yifan Sun, Zlatan Feric, Michael Tian Shen, Micah Weston, José L. Abellán, Trinayan Baruah, John Kim, Ajay Joshi, David Kaeli",
         "venue": "PACT 2022",
@@ -697,6 +736,7 @@
         "day": 10
     },
     {
+        "id": "shifting-trust",
         "title": "Shifting Trust: Examining How Trust and Distrust Emerge, Transform, and Collapse in COVID-19 Information Seeking",
         "authors": "Yixuan Zhang, Nurul Suhaimi, Nutchanon Yongsatianchot, Joseph D Gaggiano, Miso Kim, Shivani A Patel, Yifan Sun, Stacy Marsella, Jacqueline Griffin, Andrea G Parker",
         "venue": "CHI 2022",
@@ -718,6 +758,7 @@
         "day": 30
     },
     {
+        "id": "wafer-gpu",
         "title": "Understanding Wafer-Scale GPU Performance using an Architectural Simulator",
         "authors": "Chris Thames, Hang Yan, Yifan Sun",
         "year": 2022,
@@ -727,7 +768,7 @@
             {
                 "icon": "/file_outline.svg",
                 "link": "https://dl.acm.org/doi/10.1145/3530390.3532736",
-                "text": "PDF"
+                "text": "DOI"
             }
         ],
         "type": "workshop",
@@ -736,6 +777,7 @@
         "day": 1
     },
     {
+        "id": "visualization-design",
         "title": "Visualization Design Practices in a Crisis: Behind the Scenes with COVID-19 Dashboard Creators",
         "authors": "Yixuan Zhang, Yifan Sun, Joseph D Gaggiano, Neha Kumar, Clio Maria Adris, and Andrea G Parker",
         "venue": "IEEE VIS",
@@ -757,6 +799,7 @@
         "day": 1
     },
     {
+        "id": "daisen",
         "title": "Daisen: A Framework for Visualizing Detailed GPU Execution",
         "authors": "Yifan Sun, Yixuan Zhang, Ali Mosallaei, Michael D. Shah, Cody Dunne, David Kaeli",
         "venue": "EuroVis 2021",
@@ -788,6 +831,7 @@
         "day": 14
     },
     {
+        "id": "gnnmark",
         "title": "GNNMark: A Benchmark Suite to Characterize Graph Neural Network Training on GPUs",
         "authors": "Trinayan Baruah, Kaustubh Shivdikar, Shi Dong, Yifan Sun, Saiful A. Mojumder, Kihoon Jung, José L. Abellán, Yash Ukidave, Ajay Joshi, John Kim, David Kaeli",
         "year": 2021,
@@ -809,6 +853,7 @@
         "day": 28
     },
     {
+        "id": "data-coordination",
         "title": "Intelligent data coordination for accelerated computing in cloud environment",
         "authors": "Junping Zhao, Yifan Sun, Layne Peng, Jie Bao, Kun Wang",
         "year": 2021,
@@ -828,6 +873,7 @@
         "day": 12
     },
     {
+        "id": "covid",
         "title": "Mapping the Landscape of COVID-19 Crisis Visualizations",
         "authors": "Yixuan Zhang, Yifan Sun, Lace Padilla, Submit Barua, Enrico Bertini, Andrea G. Parker",
         "year": 2021,
@@ -849,6 +895,7 @@
         "day": 8
     },
     {
+        "id": "spartan",
         "title": "Spartan: A Sparsity-Adaptive Framework to Accelerate Deep Neural Network Training on GPUs",
         "authors": "Shi Dong, Yifan Sun, Nicolas Bohm Agostini, Elmira Karimi, Daniel Lowell, Jing Zhou, José Cano, José L. Abellán, David Kaeli",
         "year": 2021,
@@ -869,6 +916,7 @@
         "day": 1
     },
     {
+        "id": "trust-decisions",
         "title": "Effects of Trust-based Decision Making in Disrupted Supply Chains",
         "authors": "Rozhin Doroudi, Pedro Sequeira, Stacy Marsella, Ozlem Ergun, Rana Azghandi, David Kaeli, Yifan Sun, Jacqueline Griffin",
         "year": 2020,
@@ -889,6 +937,7 @@
         "day": 1
     },
     {
+        "id": "dissertation",
         "title": "Enabling Collaborative Heterogeneous Computing",
         "authors": "Yifan Sun",
         "year": 2020,
@@ -908,6 +957,7 @@
         "day": 1
     },
     {
+        "id": "griffin",
         "title": "Griffin: Hardware-Software Support for Efficient Page Migration in Multi-GPU Systems",
         "authors": "Trinayan Baruah, Yifan Sun, Ali Tolga Dinçer, Saiful A. Mojumder, José L. Abellán, Yash Ukidave, Ajay Joshi, Norman Rubin, John Kim, David Kaeli",
         "year": 2020,
@@ -929,6 +979,7 @@
         "day": 22
     },
     {
+        "id": "halcone",
         "title": "Halcone: A Hardware-Level Timestamp-based Cache Coherence Scheme for Multi-gpu Systems",
         "authors": "Saiful A Mojumder, Yifan Sun, Leila Delshadtehrani, Yenai Ma, Trinayan Baruah, José L Abellán, John Kim, David Kaeli, Ajay Joshi",
         "year": 2020,
@@ -948,6 +999,7 @@
         "day": 1
     },
     {
+        "id": "gamettes",
         "title": "Introducing Gamettes: A Playful Approach for Capturing Decision-Making for Informing Behavioral Models",
         "authors": "Omid Mohaddesi, Yifan Sun, Rana Azghandi, Rozhin Doroudi, Sam Snodgrass, Ozlem Ergun, Jacqueline Griffin, David Kaeli, Stacy Marsella, Casper Harteveld",
         "year": 2020,
@@ -969,6 +1021,7 @@
         "day": 1
     },
     {
+        "id": "mgpu-tsm",
         "title": "MGPU-TSM: A Multi-gpu System with Truly Shared Memory",
         "authors": "Saiful A Mojumder, Yifan Sun, Leila Delshadtehrani, Yenai Ma, Trinayan Baruah, José L Abellán, John Kim, David Kaeli, Ajay Joshi",
         "year": 2020,
@@ -988,6 +1041,7 @@
         "day": 1
     },
     {
+        "id": "valkyrie",
         "title": "Valkyrie: Leveraging Inter-TLB Locality to Enhance GPU Performance",
         "authors": "Trinayan Baruah, Yifan Sun, Saiful A. Mojumder, José L. Abellán, Yash Ukidave, Ajay Joshi, Norman Rubin, John Kim, David Kaeli",
         "year": 2020,
@@ -1009,6 +1063,7 @@
         "day": 2
     },
     {
+        "id": "checkpointing",
         "title": "Checkpointing for GPU-as-a-Service in Cloud Computing Environment",
         "authors": "Zhao Junping, Layne Peng, Jie Bao, Kun Wang, Yifan Sun",
         "year": 2019,
@@ -1028,6 +1083,7 @@
         "day": 30
     },
     {
+        "id": "adaptive-compression",
         "title": "Exploiting Adaptive Data Compression to Improve Performance and Energy-efficiency of Compute Workloads in Multi-GPU Systems",
         "authors": "Mohammad Khavari Tavana, Yifan Sun, Nicolas Bohm Agostini, David Kaeli",
         "year": 2019,
@@ -1049,6 +1105,7 @@
         "day": 20
     },
     {
+        "id": "mgpusim",
         "title": "MGPUSim: Enabling Multi-GPU Performance Modeling and Optimization",
         "authors": "Yifan Sun, Trinayan Baruah, Saiful A. Mojumder, Shi Dong, Xiang Gong, Shane Treadway, Yuhui Bao, Spencer Hance, Carter McCardwell, Vincent Zhao, Harrison Barclay, Amir Kavyan Ziabari, Zhongliang Chen, Rafael Ubal, José L. Abellán, John Kim, Ajay Joshi, David Kaeli",
         "year": 2019,
@@ -1070,6 +1127,7 @@
         "day": 22
     },
     {
+        "id": "resource-pool",
         "title": "Managing Access to a Resource Pool of Graphics Processing Units under Fine Grain Control",
         "authors": "Yifan Sun, Layne Peng, Robert A Lincourt Jr, John Cardente, Junping Zhao",
         "year": 2019,
@@ -1089,6 +1147,7 @@
         "day": 27
     },
     {
+        "id": "pcie-scheduling",
         "title": "Priority-based PCIe scheduling for multi-tenant multi-GPU systems",
         "authors": "Chen Li, Yifan Sun, Lingling Jin, Lingjie Xu, Zheng Cao, Pengfei Fan, David Kaeli, Sheng Ma, Yang Guo, Jun Yang",
         "year": 2019,
@@ -1109,6 +1168,7 @@
         "day": 1
     },
     {
+        "id": "design-trends",
         "title": "Summarizing CPU and GPU Design Trends with Product Data",
         "authors": "Yifan Sun, Nicolas Bohm Agostini, Dong Shi, David Kaeli",
         "year": 2019,
@@ -1128,6 +1188,7 @@
         "day": 1
     },
     {
+        "id": "airavat",
         "title": "Airavat: Improving Energy Efficiency of Heterogeneous Applications",
         "authors": "Trinayan Baruah, Yifan Sun, Shi Dong, David Kaeli, Norm Rubin",
         "year": 2018,
@@ -1149,6 +1210,7 @@
         "day": 19
     },
     {
+        "id": "integrated-simulation",
         "title": "An Integrated Simulation Framework for Examining Resiliency in Pharmaceutical Supply Chains Considering Human Behaviors",
         "authors": "Rozhin Doroudi, Rana Azghandi, Zlatan Feric, Omid Mohaddesi, Yifan Sun, Jacqueline Griffin, Ozlem Ergun, David Kaeli, Pedro Sequeira, Stacy Marsella, Casper Harteveld",
         "year": 2018,
@@ -1170,6 +1232,7 @@
         "day": 9
     },
     {
+        "id": "cnn-gpu",
         "title": "Characterizing the Microarchitectural Implications of a Convolutional Neural Network (CNN) on GPUs",
         "authors": "Shi Dong, Gong Xiang, Yifan Sun, Trinayan Baruah, David Kaeli",
         "year": 2018,
@@ -1191,6 +1254,7 @@
         "day": 9
     },
     {
+        "id": "rocm-tradeoffs",
         "title": "Evaluating Performance Tradeoffs on the Radeon Open Compute Platform",
         "authors": "Yifan Sun, Saoni Mukherjee, Trinayan Baruah, Shi Dong, Julian Gutierrez, Prannory Mohan, David Kaeli",
         "year": 2018,
@@ -1212,6 +1276,7 @@
         "day": 2
     },
     {
+        "id": "mgsim-mgmark",
         "title": "MGSim+MGMark: A Framework for Multi-GPU System Research",
         "authors": "Yifan Sun, Trinayan Baruah, Saiful A Mojumder, Shi Dong, Rafael Ubal, Xiang Gong, Shane Treadway, Yuhui Bao, Vincent Zhao, José L Abellán, John Kim, Ajay Joshi, David Kaeli",
         "year": 2018,
@@ -1231,6 +1296,7 @@
         "day": 1
     },
     {
+        "id": "dgx-1",
         "title": "Profiling DNN Workloads on a Volta-based DGX-1 System",
         "authors": "Saiful A Mojumder, Marcia S Louis, Yifan Sun, Amir Kavyan Ziabari, José L Abellán, John Kim, David Kaeli, Ajay Joshi",
         "year": 2018,
@@ -1252,6 +1318,7 @@
         "day": 30
     },
     {
+        "id": "gpu-virtualization",
         "title": "Queue-based GPU Virtualization and Management System",
         "authors": "Yifan Sun, Layne Peng, Jr. Robert A. Lincourt, John Cardente, John S Harwood",
         "year": 2018,
@@ -1271,6 +1338,7 @@
         "day": 23
     },
     {
+        "id": "moka",
         "title": "Moka: Model-based Concurrent Kernel Analysis",
         "authors": "Leiming Yu, Xun Gong, Yifan Sun, Qianqian Fang, Norm Rubin, David Kaeli",
         "year": 2017,
@@ -1290,6 +1358,7 @@
         "day": 1
     },
     {
+        "id": "hsa-opencl",
         "title": " Comprehensive Performance Analysis of HSA and OpenCL 2.0",
         "authors": "Amir Kavyan Ziabari, Yifan Sun, Yenai Ma, Dana Schaa, Jose L. Abellan, John Kim, Ajay Joshi, David Kaeli",
         "year": 2016,
@@ -1311,6 +1380,7 @@
         "day": 1
     },
     {
+        "id": "hsa-simulators",
         "title": "HSA Simulators",
         "authors": "Shih‑Hao Hung, Thomas B. Jablin, Yifan Sun, Rafael Ubal, David Kaeli",
         "year": 2016,
@@ -1320,7 +1390,7 @@
             {
                 "icon": "/file_outline.svg",
                 "link": "https://doi.org/10.1016/B978-0-12-800386-2.00008-0",
-                "text": "PDF"
+                "text": "DOI"
             }
         ],
         "type": "bookChapter",
@@ -1330,6 +1400,7 @@
         "day": 1
     },
     {
+        "id": "hetero-mark",
         "title": "Hetero-Mark, A Benchmark Suite for CPU-GPU Collaborative Computing",
         "authors": "Yifan Sun, Xiang Gong, Amir Kavyan Ziabari, Leiming Yu, Xiangyu Li, Saoni Mukherjee, Carter McCardwell, Alejandro Vilegas, David Kaeli",
         "year": 2016,
@@ -1351,6 +1422,7 @@
         "day": 1
     },
     {
+        "id": "supply-chain",
         "title": "Modeling Player Decisions in a Supply Chain Game",
         "authors": "Yifan Sun, Chisheng Liang, Steven Sutherland, Casper Harteveld, David Kaeli",
         "year": 2016,
@@ -1372,6 +1444,7 @@
         "day": 1
     },
     {
+        "id": "umh",
         "title": "UMH: A Hardware-based Unified Memory Hierarchy for Systems with Multiple Discrete GPUs",
         "authors": "Amir Kavyan Ziabari, Yifan Sun, Yenai Ma, Dana Schaa, Jose L. Abellan, Rafael Ubal, John Kim, Ajay Joshi, David Kaeli",
         "year": 2016,
@@ -1392,6 +1465,7 @@
         "day": 1
     },
     {
+        "id": "spectrum-databases",
         "title": "Accessing Spectrum Databases using Interference Alignment in Vehicular Cognitive Radio Networks",
         "authors": "Abdulla K Al-Ali, Yifan Sun, Marco Di Felice, Jarkko Paavola, Kaushik R Chowdhury",
         "year": 2015,
@@ -1412,6 +1486,7 @@
         "day": 1
     },
     {
+        "id": "emergency-radio",
         "title": "Enabling emergency communication through a cognitive radio vehicular network",
         "authors": "Yifan Sun, Kaushik R Chowdhury",
         "year": 2014,
@@ -1432,6 +1507,7 @@
         "day": 1
     },
     {
+        "id": "hybrid-mac",
         "title": "A Hybrid MAC Protocol with Channel-Dependent Optimized Scheduling for Clustered Underwater Acoustic Sensor Networks",
         "authors": "Jithin Jagannath, Anu Saji, Hovannes Kulhandjian, Yifan Sun, Emrecan Demirors, Tommaso Melodia",
         "year": 2013,
@@ -1453,6 +1529,7 @@
         "day": 11
     },
     {
+        "id": "underwater",
         "title": "The Internet underwater: An IP-compatible protocol stack for commercial undersea modems",
         "authors": "Yifan Sun, Tommaso Melodia",
         "year": 2013,

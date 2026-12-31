@@ -1,139 +1,148 @@
-<script>
-    export let name = ''
+<script lang="ts">
+    import { ArrowUpRight } from 'lucide-svelte'
+
+    import { students, memberId } from '$lib/data/people'
+    export let name: string
+    export let role: string
+    export let email: string
     export let profile_img = ''
     export let link = ''
-    export let variant = 'default'
-    export let role = ''
-    export let date = ''
-    export let affiliation = ''
-    export let description = ''
-    export let email = ''
+    $: portrait = '/people/' + profile_img.slice(1).split('.')[0]
+    $: work = students[name]
 </script>
 
-<div class={`person-card ${variant}`}>
-    {#if profile_img !== ''}
-        <img class="profile-img" src={profile_img} alt="Profile of {name}" />
+<li class="member" id={memberId(name)}>
+    {#if profile_img}
+        <span class="portrait"
+            ><img
+                src={portrait + '-160.webp'}
+                srcset="{portrait}-160.webp 160w, {portrait}-240.webp 240w"
+                sizes="clamp(60px, 16.5vw, 80px)"
+                loading="lazy"
+                alt=""
+                width="104"
+                height="104"
+                decoding="async"
+            /></span
+        >
     {:else}
-        <div class="profile-img">
-            {#if name !== ''}
-                <div class="initials">
-                    {name.charAt(0)}{name.split(' ')[1].charAt(0)}
-                </div>
+        <span class="portrait" aria-hidden="true">
+            {name
+                .split(' ')
+                .map((word) => word[0])
+                .join('')}
+        </span>
+    {/if}
+    <div>
+        <h3>
+            {#if link}
+                <a href={link}
+                    >{name} <ArrowUpRight size={14} aria-hidden="true" /></a
+                >
             {:else}
-                <div class="initials">NN</div>
+                {name}
+            {/if}
+        </h3>
+        <div>
+            {role}{#if work}
+                <span class="work"
+                    ><span aria-hidden="true">·</span>
+                    <a href="/publication#{work.paper}">{work.label}</a></span
+                >{/if}
+        </div>
+        <div class="contact">
+            <a class="email" href="mailto:{email}">{email}</a>
+            {#if $$slots.default}
+                <div class="extra"><slot /></div>
             {/if}
         </div>
-    {/if}
-
-    <div class="person-info">
-        {#if link !== ''}
-            <a href={link}>
-                <div class="person-name">{name}</div>
-            </a>
-        {:else}
-            <div class="person-name">{name}</div>
-        {/if}
-        {#if role !== ''}
-            <div class="person-role">{role}</div>
-        {/if}
-        {#if date !== ''}
-            <div class="person-date">{date}</div>
-        {/if}
-        {#if affiliation !== ''}
-            <div class="person-affiliation">{affiliation}</div>
-        {/if}
-        {#if description !== ''}
-            <div class="person-description">{description}</div>
-        {/if}
-        {#if email !== ''}
-            <div class="person-email"><b>Email:</b> {email}</div>
-        {/if}
-        <slot />
     </div>
-</div>
+</li>
 
-<style lang="postcss">
-    .person-card {
-        @apply flex flex-1;
-        @apply border-l-2 border-muted;
-        @apply p-3 my-4;
-        @apply text-left;
-        @apply text-sm;
+<style>
+    .work {
+        margin-left: 0.28em;
+        white-space: nowrap;
     }
-
-    .person-card.lightweight {
-        @apply p-0 my-1 pl-3;
+    .member .work a {
+        font-weight: 600;
+        text-decoration: underline var(--brand);
+        text-underline-offset: 3px;
     }
-
-    .person-info {
-        @apply flex flex-col text-left;
+    .member:target h3 {
+        text-decoration: underline var(--amber) 3px;
+        text-underline-offset: 0.22em;
     }
-
-    .profile-img {
-        @apply inline-block;
-        @apply flex-initial rounded-full;
-        @apply h-20 w-20 ml-0 mr-4;
-        @apply md:h-28 md:w-28 md:ml-4 md:mr-12;
-        @apply lg:h-24 lg:w-24 lg:ml-1 lg:mr-4;
-        @apply xl:h-24 xl:w-24 xl:ml-2 xl:mr-8;
+    .member {
+        scroll-margin-top: 5rem;
+        --portrait-size: clamp(3.75rem, 16.5vw, 5rem);
+        display: grid;
+        grid-template-columns: var(--portrait-size) minmax(0, 1fr);
+        column-gap: clamp(1rem, 3vw, 1.375rem);
+        align-items: center;
+        font-size: 0.875rem;
+        line-height: 1.5;
     }
-
-    div.profile-img {
-        @apply border border-muted-foreground bg-muted;
-        @apply flex items-center justify-center;
-        @apply text-4xl font-semibold text-foreground;
+    .member:not(:first-child) {
+        margin-top: clamp(1.5rem, 2.5vw, 1.875rem);
     }
-
-    .person-description {
-        @apply text-sm text-muted-foreground leading-4;
+    .portrait {
+        overflow: hidden;
+        width: var(--portrait-size);
+        height: var(--portrait-size);
+        border-radius: 50%;
+        object-fit: cover;
+        display: grid;
+        place-items: center;
+        background: var(--wash);
+        color: var(--primary);
+        font-size: 1.25rem;
+        font-weight: 500;
     }
-
-    .person-card.lightweight .profile-img {
-        @apply hidden;
+    .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
-
-    .person-name {
-        @apply text-2xl font-semibold;
+    #daoxuan-xu .portrait img {
+        transform: scale(1.17);
+        transform-origin: 50% 39%;
     }
-
-    .person-card.lightweight .person-name {
-        @apply text-lg;
+    #sabila-al-jannat .portrait img {
+        transform: scale(1.34);
+        transform-origin: 95% 36%;
     }
-
-    .person-card.extra-lightweight {
-        @apply p-0 my-1 pl-3;
-        @apply flex-row;
+    .member h3 {
+        font-size: clamp(1.0625rem, 1.45vw, 1.125rem);
+        font-weight: 600;
+        letter-spacing: -0.012em;
+        line-height: 1.3;
+        margin-bottom: 0.125rem;
     }
-
-    .person-card.extra-lightweight .person-info {
-        @apply flex-row gap-2;
+    .member h3 a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
     }
-
-    .person-card.extra-lightweight .profile-img {
-        @apply hidden;
+    .member :global(svg) {
+        flex-shrink: 0;
+        color: var(--brand);
     }
-
-    .person-card.extra-lightweight .person-name {
-        @apply text-base;
+    .member a:not(:hover, :focus-visible) {
+        text-decoration: none;
     }
-
-    .person-card.extra-lightweight .person-date {
-        @apply text-base;
+    .member .contact a.email {
+        color: color-mix(in srgb, var(--brand) 55%, var(--primary));
     }
-
-    .person-card.extra-lightweight .person-affiliation {
-        @apply hidden;
+    .contact {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.5rem;
     }
-
-    .person-card.extra-lightweight .person-role {
-        @apply hidden;
-    }
-
-    .person-card.extra-lightweight .person-description {
-        @apply hidden;
-    }
-
-    .person-card.extra-lightweight .person-email {
-        @apply hidden;
+    @media (max-width: 600px) {
+        .contact {
+            flex-direction: column;
+            align-items: flex-start;
+        }
     }
 </style>

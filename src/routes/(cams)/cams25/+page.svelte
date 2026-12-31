@@ -701,7 +701,7 @@
 
         <br /><br /><br />
 
-        <div style="float: left; margin-right: 10px" id="keynote1">
+        <div style="float: left; margin-right: 10px" id="keynote2">
             <img
                 src="/cams25_pic/HeinerLitz2025.jpeg"
                 width="190"

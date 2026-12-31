@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 196" width="540" height="196" role="img" aria-labelledby="label">
+  <title id="label">TrioSim forward pass for two microbatches</title>
+  <style>
+    text{font-family:Roboto,Arial,sans-serif;font-size:20px;fill:#023047;font-weight:600}
+    .sub{font-size:18px;font-weight:500}
+    .ink{stroke:#023047;fill:none;stroke-width:2}
+    .flow{fill:none;stroke:#023047;stroke-width:2;marker-end:url(#arrow)}
+    .mid{text-anchor:middle}
+    .white{fill:white}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#023047"/></marker>
+  </defs>
+  <rect width="540" height="196" fill="#eff8fc"/>
+  <path d="M115 33H500 M115 114H500" stroke="#d5eaf3" stroke-width="40" stroke-linecap="round"/>
+  <g class="mid">
+    <text x="53" y="40">GPU 1</text><text x="53" y="121">GPU 0</text>
+    <rect x="210" y="13" width="133" height="40" rx="6" fill="#023047"/>
+    <rect x="365" y="13" width="133" height="40" rx="6" fill="#023047"/>
+    <rect x="105" y="94" width="133" height="40" rx="6" fill="#8ecae6"/>
+    <rect x="260" y="94" width="133" height="40" rx="6" fill="#8ecae6"/>
+    <text x="276" y="40" class="white">Layer 2 · A</text>
+    <text x="431" y="40" class="white">Layer 2 · B</text>
+    <text x="171" y="121">Layer 1 · A</text>
+    <text x="326" y="121">Layer 1 · B</text>
+    <text x="283" y="80" class="sub">Transfers</text>
+  </g>
+  <path d="M177 91L212 62 M332 91L367 62" stroke="#fb8500" stroke-width="4"/>
+  <path d="M203 60L219 56 213 72Z M358 60L374 56 368 72Z" fill="#fb8500"/>
+  <text class="sub" x="40" y="170">Time</text>
+  <path class="flow" d="M100 164H507"/>
+</svg>

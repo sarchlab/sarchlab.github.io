@@ -13,9 +13,13 @@
 />
 
 <div>
-    <h1 class="sec-title">Teaching</h1>
-    <h2 class="sec-title">@ William & Mary</h2>
+    <h1>Teaching</h1>
+    <h2 class="section-heading">William & Mary</h2>
     <div class="mt-4 flex flex-col gap-4">
+        <Course
+            year="Spring 2026"
+            title="CSCI654: Advanced Computer Architecture"
+        />
         <Course year="Fall 2025" title="CSCI432: Web Programming" />
         <Course
             year="Spring 2025"
@@ -70,7 +74,7 @@
             link="https://www.notion.so/CSCI141-03-F20-eb0f31971271449f8bde703c587c057c"
         />
     </div>
-    <h2 class="sec-title">@ Northeastern University</h2>
+    <h2 class="section-heading">Northeastern University</h2>
     <div class="mt-4 flex flex-col gap-4">
         <Course
             year="Fall 2019"

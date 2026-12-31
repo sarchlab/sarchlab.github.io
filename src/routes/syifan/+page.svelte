@@ -8,11 +8,11 @@
         '@type': 'ProfilePage',
         mainEntity: {
             '@type': 'Person',
-            '@id': 'https://sarchlab.org/syifan#person',
+            '@id': 'https://huscarl.studio/syifan#person',
             name: 'Yifan Sun',
             alternateName: '孙轶凡',
-            url: 'https://sarchlab.org/syifan',
-            image: 'https://sarchlab.org/yifan_profile.png',
+            url: 'https://huscarl.studio/syifan',
+            image: 'https://huscarl.studio/yifan_profile.png',
             jobTitle: 'Class of 1953 Associate Professor of Computer Science',
             affiliation: {
                 '@type': 'CollegeOrUniversity',
@@ -20,7 +20,7 @@
                 url: 'https://www.wm.edu/',
             },
             memberOf: {
-                '@id': 'https://sarchlab.org/#organization',
+                '@id': 'https://huscarl.studio/#organization',
                 '@type': 'Organization',
                 name: 'HUSCARL',
             },
@@ -43,7 +43,6 @@
 />
 
 <div>
-    <h1 class="sec-title">Yifan Sun</h1>
     <p>
         I am the Class of 1953 Associate Professor of Computer Science at
         William & Mary. I am the lead of <a href="/"
@@ -54,17 +53,33 @@
         performance modeling.
     </p>
 
-    <h2 class="sec-title">Join My Lab</h2>
+    <section class="join">
+        <h2>Join My Lab</h2>
 
-    <p>
-        If you are interested in joining HUSCARL, either as a Ph.D. student,
-        master's student, undergraduate researcher, or research intern, you can
-        contact me by sending an email to
-        <a href="mailto:profyifansun@gmail.com">profyifansun@gmail.com</a>.
-    </p>
-
+        <p>
+            If you are interested in joining HUSCARL, either as a Ph.D.
+            student, master's student, undergraduate researcher, or research
+            intern, you can contact me by sending an email to
+            <a href="mailto:profyifansun@gmail.com">profyifansun@gmail.com</a>.
+            Feel free to tell me what you’d like to explore, when you could
+            start, and about a project you’re proud of.
+        </p>
+    </section>
     <ResearchInterests />
 </div>
 
-<style lang="postcss">
+<style>
+    .join {
+        margin-top: 1.75rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--wash);
+        border-left: 4px solid var(--amber);
+        border-radius: 0.45rem;
+    }
+    .join h2 {
+        font-size: 1.35rem;
+    }
+    p:first-child {
+        margin-top: 0;
+    }
 </style>

@@ -1,5 +1,6 @@
 <script>
     import News from '$components/news.svelte'
+    import LabPage from '$components/lab_page.svelte'
     import Seo from '$components/seo.svelte'
     import '$src/app.css'
 </script>
@@ -10,10 +11,6 @@
     path="/news"
 />
 
-<div class="w-full md:w-9/12 lg:w-6/12 max-lg">
-    <h1 class="sec-title">News</h1>
-    <News />
-</div>
-
-<style>
-</style>
+<LabPage title="News" narrow>
+    <News archive />
+</LabPage>

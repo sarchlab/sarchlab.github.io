@@ -16,9 +16,9 @@ header:
       href: "mailto:ysun25@wm.edu"
       display: true
     website:
-      value: "sarchlab.org/syifan"
+      value: "huscarl.studio/syifan"
       icon: "fa-solid fa-globe"
-      href: "https://sarchlab.org/syifan"
+      href: "https://huscarl.studio/syifan"
       display: true
 sections:
   - id: academicAppointments

@@ -1,2 +1,6 @@
-https://lightweightarchsim.org https://sarchlab.org/lwsim 200!
-https://lightweightarchsim.org/people https://sarchlab.org/lwsim/people 200!
+https://sarchlab.org/* https://huscarl.studio/:splat 301!
+http://sarchlab.org/* https://huscarl.studio/:splat 301!
+https://www.sarchlab.org/* https://huscarl.studio/:splat 301!
+http://www.sarchlab.org/* https://huscarl.studio/:splat 301!
+https://lightweightarchsim.org/people https://huscarl.studio/people 301!
+https://lightweightarchsim.org/ https://huscarl.studio/research/performance-modeling-ai-workloads 301!

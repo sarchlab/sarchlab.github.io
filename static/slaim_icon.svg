@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="#219EBC">
+  <title>Slaim</title>
+  <desc>A stack of servers with a scheduling clock</desc>
+  <mask id="cutouts">
+    <rect width="96" height="96" fill="white"/>
+    <g fill="black">
+      <circle cx="18" cy="18" r="4"/>
+      <circle cx="18" cy="45" r="4"/>
+      <circle cx="18" cy="72" r="4"/>
+      <circle cx="66" cy="65" r="31"/>
+    </g>
+  </mask>
+  <g mask="url(#cutouts)">
+    <rect x="5" y="7" width="73" height="22" rx="6"/>
+    <rect x="5" y="34" width="73" height="22" rx="6"/>
+    <rect x="5" y="61" width="73" height="22" rx="6"/>
+  </g>
+  <g fill="none" stroke="#219EBC" stroke-width="7">
+    <circle cx="66" cy="65" r="22"/>
+    <path d="M66 53V65L75 70" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

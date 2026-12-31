@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types'
 const body = `User-agent: *
 Allow: /
 
-Sitemap: https://sarchlab.org/sitemap.xml
+Sitemap: https://huscarl.studio/sitemap.xml
 `
 
 export const GET: RequestHandler = () =>

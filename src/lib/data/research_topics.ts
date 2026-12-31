@@ -1,27 +1,60 @@
+import { akitaSimulators, botCompany, slaim } from './akita'
+
 export interface ResearchTopic {
     slug: string
     title: string
+    shortTitle: string
+    example: {
+        paper: string
+        title: string
+        body: string
+        image: string
+        width: number
+        height: number
+        alt: string
+        source: string
+    }
     summary: string
-    image: string
-    figure: { alt: string; width: number; height: number }
+    figure: { alt: string; caption: string; width: number; height: number }
     questions: string[]
     software: { name: string; href: string }[]
-    publicationTitles: string[]
-    architecturePublicationTitles?: string[]
+    publicationIds: string[]
+    architecturePublicationIds?: string[]
 }
 
-// Publication titles select records from the shared publication_list.json.
+const simulationTools = [
+    { name: 'Akita', href: '/akita' },
+    ...akitaSimulators.map(({ title, github, website }) => ({
+        name: title,
+        href: website || github,
+    })),
+    { name: 'Lab software', href: '/software' },
+]
+
+// Permanent publication IDs select records from the shared publication_list.json.
 export const researchTopics: ResearchTopic[] = [
     {
         slug: 'human-centered-performance-analysis',
+        shortTitle: 'Performance analysis',
+        example: {
+            paper: 'daisen',
+            title: 'Where did the GPU spend its time?',
+            body: 'Select a request in Daisen and compare its time span with the rows above and below it. Here, one subtask occupies almost the entire request. Following that subtask is a good place to start looking for the delay.',
+            image: 'daisen',
+            width: 540,
+            height: 196,
+            alt: 'The first of two subtasks lasts almost as long as its parent request. The bars illustrate the relative durations in a Daisen trace.',
+            source: 'Daisen · Task hierarchy',
+        },
         title: 'Human-Centered Performance Analysis',
         summary:
-            'Modern chips are too complex for designers to reason about from aggregate statistics. We build visualization tools and AI assistants, such as Daisen and DaisenBot, that show architects where time goes, why a bottleneck occurs, and what to change. We also study how experts actually perform performance analysis.',
-        image: '/research/human-centered-performance-analysis.svg',
+            'Modern chips are too complex for designers to reason about from aggregate statistics. We build visualization tools and AI assistants, such as Daisen and DaisenBot, that show architects where time goes, why a bottleneck occurs, and what to change. We also study how experts investigate performance problems.',
         figure: {
-            width: 1672,
-            height: 941,
-            alt: 'Execution visualization highlights time spent in GPU activity and waits. A memory-request, data-arrival, and task-continuation chain supports causal analysis and human-AI reasoning. A researcher compares designs and decides what to change, guiding the next analysis.',
+            width: 1870,
+            height: 841,
+            alt: 'A researcher magnifies two linked events on separate rows of a GPU execution trace.',
+            caption:
+                'Why did a GPU task stall? By tracing a memory request from issue to completion, we can see which tasks had to wait for the data and for how long.',
         },
         questions: [
             'How can a visualization connect execution details to the cause of a performance bottleneck?',
@@ -32,7 +65,7 @@ export const researchTopics: ResearchTopic[] = [
         software: [
             {
                 name: 'Daisen',
-                href: 'https://github.com/sarchlab/akita/tree/v3/daisen',
+                href: 'https://github.com/sarchlab/akita/tree/main/daisen',
             },
             {
                 name: 'Akita',
@@ -43,25 +76,38 @@ export const researchTopics: ResearchTopic[] = [
                 href: '/software',
             },
         ],
-        publicationTitles: [
-            'Daisen: A Framework for Visualizing Detailed GPU Execution',
-            'Visual Exploratory Analysis for Designing Large-Scale Network-on-Chip Architectures: A Domain Expert-Led Design Study',
-            'Looking into the Black Box: Monitoring Computer Architecture Simulations in Real-Time with AkitaRTM',
-            'DaisenBot: Human-AI Collaboration in GPU Performance Analysis with Multi-Modal AI Assistant',
-            'Visualize the Invisible: Exposing Causal Layers in GPU Performance Analysis through Milestone Abstractions',
-            'TritonParse: Multi-IR Provenance and Reproducible Debugging for Triton Kernel Compilation',
+        publicationIds: [
+            'daisen',
+            'noc-visualization',
+            'akitartm',
+            'daisenbot',
+            'visualize-the-invisible',
+            'luthier',
+            'tritonparse',
         ],
     },
     {
         slug: 'ai-agents-for-systems-research',
+        shortTitle: 'AI agents',
+        example: {
+            paper: 'thebotcompany',
+            title: 'How do you check an agent’s work?',
+            body: 'In TheBotCompany, a researcher sets the goal and success criteria. One agent plans a milestone, a team implements it, and a separate agent checks the result. Researchers can compare the plan with the code changes and the verification report.',
+            image: 'thebotcompany',
+            width: 540,
+            height: 196,
+            alt: 'A researcher defines success criteria. Agents plan, implement and verify a milestone. A failed check sends work back to implementation.',
+            source: 'TheBotCompany · Workflow',
+        },
         title: 'AI Agents for Computer Systems Research',
         summary:
             'AI agents can now write code, run experiments, and read results, but they still make mistakes that humans must catch. We design multi-agent systems, such as TheBotCompany, that develop and maintain research software, and we study how humans and agents can explore architecture designs together while humans stay able to verify the results.',
-        image: '/research/ai-agents-for-systems-research.svg',
         figure: {
-            width: 1672,
-            height: 941,
-            alt: 'Collaborative AI agents plan, implement, and verify research software. Code, experiments, and results go to human review; questions and corrections feed back into the next cycle.',
+            width: 1881,
+            height: 836,
+            alt: 'Three origami cranes carry a plan, code, and a plot around a loop to a researcher reviewing the results.',
+            caption:
+                'One agent plans an experiment, another writes the code, and a third checks the results. A researcher can follow the evidence back to the code and revise the plan.',
         },
         questions: [
             'How should agent teams divide the work of developing and maintaining research software?',
@@ -72,28 +118,41 @@ export const researchTopics: ResearchTopic[] = [
         software: [
             {
                 name: 'TheBotCompany',
-                href: 'https://github.com/syifan/thebotcompany',
+                href: botCompany.website,
+            },
+            {
+                name: 'Slaim',
+                href: slaim.website,
             },
             {
                 name: 'Lab software',
                 href: '/software',
             },
         ],
-        publicationTitles: [
-            'TheBotCompany: Self-Organizing Multi-Agent Systems for Continuous Software Development',
-            'DaisenBot: Human-AI Collaboration in GPU Performance Analysis with Multi-Modal AI Assistant',
-        ],
+        publicationIds: ['thebotcompany', 'daisenbot'],
     },
     {
         slug: 'performance-modeling-ai-workloads',
+        shortTitle: 'Performance modeling',
+        example: {
+            paper: 'triosim',
+            title: 'What changes when a model runs on more GPUs?',
+            body: 'TrioSim projects a training trace onto multiple GPUs. Here, GPU 0 sends microbatch A to GPU 1, then starts B while GPU 1 works on A. Modeling the transfers alongside the computation shows where one GPU might wait for the other.',
+            image: 'triosim',
+            width: 540,
+            height: 196,
+            alt: 'Two microbatches, A and B, move from layer 1 on GPU 0 to layer 2 on GPU 1. Work on A and B overlaps.',
+            source: 'TrioSim · Two microbatches',
+        },
         title: 'Performance Modeling for Large-Scale AI Workloads',
         summary:
             'Cycle-level simulation cannot keep up with LLM training and inference that span thousands of GPUs. We develop lightweight, validated performance models, such as TrioSim, on top of our open-source Akita and MGPUSim frameworks, and we evaluate which modeling methods are accurate enough for which design questions.',
-        image: '/research/performance-modeling-ai-workloads.svg',
         figure: {
-            width: 1672,
-            height: 941,
-            alt: 'Start with an AI workload and system choices, then select detailed simulation, sampled simulation, regression prediction, or lightweight modeling. Validate the performance estimate for the design question, then refine the model as needed.',
+            width: 1881,
+            height: 836,
+            alt: 'Above a growing cluster of servers, a curve through measured points branches into several possible predictions.',
+            caption:
+                'How long would a training run take on thousands of GPUs? We test predictions against measurements on smaller systems to see how much detail a model needs.',
         },
         questions: [
             'How much execution detail does a model need to answer a particular design question?',
@@ -101,46 +160,41 @@ export const researchTopics: ResearchTopic[] = [
             'How do parallelism and interconnect choices affect multi-GPU workload performance?',
             'When are sampled simulation or regression-based predictions sufficient for an architecture study?',
         ],
-        software: [
-            {
-                name: 'Akita',
-                href: '/akita',
-            },
-            {
-                name: 'MGPUSim',
-                href: 'https://github.com/sarchlab/mgpusim',
-            },
-            {
-                name: 'TrioSim',
-                href: 'https://github.com/sarchlab/triosim',
-            },
-            {
-                name: 'Lab software',
-                href: '/software',
-            },
-        ],
-        publicationTitles: [
-            'NaviSim: A Highly Accurate GPU Simulator for AMD RDNA GPUs',
-            'A Regression-based Model for End-to-End Latency Prediction for DNN Execution on GPUs',
-            'Path Forward Beyond Simulators: Fast and Accurate GPU Execution Time Prediction for DNN Workloads',
-            'Photon: A Fine-grained Sampled Simulation Methodology for GPU Workloads',
-            'TraceSim: a Lightweight Simulator for Large-Scale DNN Workloads on Multi-GPU Systems',
-            'TrioSim: A Lightweight Simulator for Large-Scale DNN Workloads on Multi-GPU Systems',
-            'Did You Win the GPU Cloud Lottery? Benchmarking from TFLOPS to Tokens/$',
-            'Akita: A High Usability Simulation Framework for Computer Architecture',
-            'ArchSim: Computer Architecture Simulation as a Service',
+        software: simulationTools,
+        publicationIds: [
+            'navisim',
+            'regression',
+            'path-forward',
+            'photon',
+            'tracesim',
+            'triosim',
+            'gpu-cloud-lottery',
+            'akita',
+            'zeonica',
         ],
     },
     {
         slug: 'wafer-scale-multi-gpu',
+        shortTitle: 'Wafer-scale systems',
+        example: {
+            paper: 'hdpat',
+            title: 'Who can translate a remote address?',
+            body: 'A GPU needs an address translation before it can access a remote page. HDPAT first checks a nearby cache. On a miss, a redirection table can point to a GPU that already has the translation, avoiding a page table walk.',
+            image: 'hdpat',
+            width: 540,
+            height: 196,
+            alt: 'A nearby cache misses. The redirection table identifies a peer that holds the translation, so the request can avoid a page table walk.',
+            source: 'HDPAT · A redirected lookup',
+        },
         title: 'Wafer-Scale and Multi-GPU Systems for AI',
         summary:
             'AI workloads are pushing GPUs beyond a single die, toward wafer-scale and multi-GPU systems where data movement dominates. We design address translation, memory, and interconnect techniques, including electro-photonic networks, that keep these systems efficient (e.g., HDPAT).',
-        image: '/research/wafer-scale-multi-gpu.svg',
         figure: {
-            width: 1672,
-            height: 941,
-            alt: 'Data moves among compute tiles in wafer-scale GPUs and devices in multi-GPU systems. Address translation maps virtual to physical addresses, page prefetching anticipates data movement, and traffic routing uses different network paths. Electrical and optical links connect compute units.',
+            width: 1881,
+            height: 836,
+            alt: 'A golden path leads from a silicon wafer to a magnified grid of compute tiles and turns across the grid.',
+            caption:
+                'A single memory request can cross many compute tiles. We study how to locate the data, fetch it before it is needed, and route it over electrical or optical links.',
         },
         questions: [
             'How should address translation work across a wafer-scale GPU?',
@@ -148,35 +202,15 @@ export const researchTopics: ResearchTopic[] = [
             'How should network traffic use interconnects with non-uniform bandwidth?',
             'How do electrical and optical interconnect choices affect wafer-scale and multi-GPU systems?',
         ],
-        software: [
-            {
-                name: 'Akita',
-                href: '/akita',
-            },
-            {
-                name: 'MGPUSim',
-                href: 'https://github.com/sarchlab/mgpusim',
-            },
-            {
-                name: 'TrioSim',
-                href: 'https://github.com/sarchlab/triosim',
-            },
-            {
-                name: 'Lab software',
-                href: '/software',
-            },
+        software: simulationTools,
+        publicationIds: [
+            'wafer-gpu',
+            'exploring-wafer',
+            'netcrafter',
+            'hdpat',
+            'ripple',
+            'zeonica',
         ],
-        publicationTitles: [
-            'Understanding Wafer-Scale GPU Performance using an Architectural Simulator',
-            'Exploring the Wafer-Scale GPUs',
-            'NetCrafter: Tailoring Network Traffic for Non-Uniform Bandwidth Multi-GPU Systems',
-            'HDPAT: Hierarchical Distributed Page Address Translation for Wafer-Scale GPUs',
-            'RIPPLE: Ring-based Page Prefetching and Layered Translation for Wafer-Scale GPUs',
-        ],
-        architecturePublicationTitles: [
-            'The Sparsity-Aware LazyGPU Architecture',
-            'ACTA: Automatic Configuration of the Tensor Memory Accelerator for High-End GPUs.',
-            'QuCo: Efficient and Flexible Hardware-Driven Automatic Configuration of Tile Transfers in GPUs',
-        ],
+        architecturePublicationIds: ['lazygpu', 'acta', 'quco'],
     },
 ]
