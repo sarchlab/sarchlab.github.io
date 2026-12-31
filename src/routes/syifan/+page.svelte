@@ -1,7 +1,22 @@
-<script>
-    import ResearchInterests from '$src/lib/components/research_interests.svelte'
+<script lang="ts">
+    import ResearchTopic from '$components/research_topic.svelte'
+    import { researchTopics } from '$lib/data/research_topics'
     import Seo from '$components/seo.svelte'
     import '$src/app.css'
+    import type { PageData } from './$types'
+
+    export let data: PageData
+
+    const interests: Record<string, string> = {
+        'human-centered-performance-analysis':
+            'I design visual tools that help architects trace a GPU slowdown back to the events that caused it.',
+        'ai-agents-for-systems-research':
+            'I study how researchers can delegate experiments to AI agents and check the evidence behind each result.',
+        'performance-modeling-ai-workloads':
+            'I build simulators to predict how long a training run will take when it spans thousands of GPUs.',
+        'wafer-scale-multi-gpu':
+            'I explore how GPUs can share memory efficiently when data has to travel across a wafer or between chips.',
+    }
 
     const personStructuredData = {
         '@context': 'https://schema.org',
@@ -42,44 +57,117 @@
     structuredData={personStructuredData}
 />
 
-<div>
+<div class="bio">
     <p>
         I am the Class of 1953 Associate Professor of Computer Science at
-        William & Mary. I am the lead of <a href="/"
-            >HUSCARL (Human-Centered System & Computer Architecture Lab)</a
-        >. I received my Ph.D. degree from the Department of Electrical and
-        Computer Engineering at Northeastern University in 2020. My research
-        interests lie in GPU architecture, performance evaluation, and
-        performance modeling.
+        William &amp; Mary, where I lead <a href="/">HUSCARL</a>, the
+        Human-Centered System &amp; Computer Architecture Lab.
     </p>
-
-    <section class="join">
-        <h2>Join My Lab</h2>
-
-        <p>
-            If you are interested in joining HUSCARL, either as a Ph.D.
-            student, master's student, undergraduate researcher, or research
-            intern, you can contact me by sending an email to
-            <a href="mailto:profyifansun@gmail.com">profyifansun@gmail.com</a>.
-            Feel free to tell me what you’d like to explore, when you could
-            start, and about a project you’re proud of.
-        </p>
-    </section>
-    <ResearchInterests />
+    <p>
+        I study the human side of chip design. When a GPU slows down, how does
+        an architect figure out what to change? My students and I build
+        simulators and visualization tools to help designers investigate
+        questions like this. I also study how AI can help people explore new
+        GPU architectures and test their ideas.
+    </p>
+    <p>
+        I earned my Ph.D. in Electrical and Computer Engineering from
+        Northeastern University in 2020.
+    </p>
 </div>
 
+<section class="students">
+    <h2>Prospective Students</h2>
+    <p>
+        If you’re interested in working with me, <a
+            href="mailto:profyifansun@gmail.com">email me</a
+        >
+        about a question you’d like to explore or a project you enjoyed building.
+    </p>
+</section>
+
+<section id="research">
+    <h2 class="section-heading">Research Interests</h2>
+    {#each researchTopics as topic}
+        <ResearchTopic
+            topic={{
+                ...topic,
+                summary: interests[topic.slug] ?? topic.summary,
+            }}
+        />
+    {/each}
+</section>
+
+<section id="honors">
+    <h2 class="section-heading">Selected Honors</h2>
+    <ul>
+        {#each data.honors as honor}
+            <li>
+                <time datetime={honor.date}>{honor.date}</time>
+                <div><strong>{honor.title}</strong> · {honor.venue}</div>
+            </li>
+        {/each}
+    </ul>
+</section>
+
+<section id="talks">
+    <h2 class="section-heading">Selected Talks</h2>
+    <ul>
+        {#each data.talks as talk}
+            <li>
+                <span>{talk.date}</span>
+                <div>
+                    <strong>{talk.title}</strong>
+                    <div>{talk.venue}</div>
+                </div>
+            </li>
+        {/each}
+    </ul>
+</section>
+
 <style>
-    .join {
-        margin-top: 1.75rem;
-        padding: 1.25rem 1.5rem;
-        background: var(--wash);
-        border-left: 4px solid var(--amber);
-        border-radius: 0.45rem;
-    }
-    .join h2 {
-        font-size: 1.35rem;
-    }
-    p:first-child {
+    .bio p:first-child {
         margin-top: 0;
+    }
+    .bio p + p {
+        margin-top: 0.9rem;
+    }
+    .students {
+        margin-top: 1.75rem;
+    }
+    .students h2 {
+        font-size: 1.2rem;
+        letter-spacing: -0.02em;
+    }
+    #honors {
+        margin-top: 1rem;
+    }
+    #talks {
+        margin-top: 2.5rem;
+    }
+    li {
+        display: grid;
+        grid-template-columns: 4.2rem minmax(0, 1fr);
+        gap: 0.7rem;
+        align-items: baseline;
+        font-size: 0.93rem;
+    }
+    li + li {
+        margin-top: 0.85rem;
+    }
+    li > time,
+    li > span {
+        font-size: 0.86rem;
+        font-variant-numeric: tabular-nums;
+    }
+    strong {
+        color: var(--primary);
+        font-weight: 600;
+    }
+    @media (max-width: 400px) {
+        li {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.1rem;
+        }
     }
 </style>
