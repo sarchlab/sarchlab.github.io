@@ -3,9 +3,6 @@
     import { researchTopics } from '$lib/data/research_topics'
     import Seo from '$components/seo.svelte'
     import '$src/app.css'
-    import type { PageData } from './$types'
-
-    export let data: PageData
 
     const interests: Record<string, string> = {
         'human-centered-performance-analysis':
@@ -98,33 +95,6 @@
     {/each}
 </section>
 
-<section id="honors">
-    <h2 class="section-heading">Selected Honors</h2>
-    <ul>
-        {#each data.honors as honor}
-            <li>
-                <time datetime={honor.date}>{honor.date}</time>
-                <div><strong>{honor.title}</strong> · {honor.venue}</div>
-            </li>
-        {/each}
-    </ul>
-</section>
-
-<section id="talks">
-    <h2 class="section-heading">Selected Talks</h2>
-    <ul>
-        {#each data.talks as talk}
-            <li>
-                <span>{talk.date}</span>
-                <div>
-                    <strong>{talk.title}</strong>
-                    <div>{talk.venue}</div>
-                </div>
-            </li>
-        {/each}
-    </ul>
-</section>
-
 <style>
     .bio p:first-child {
         margin-top: 0;
@@ -138,36 +108,5 @@
     .students h2 {
         font-size: 1.2rem;
         letter-spacing: -0.02em;
-    }
-    #honors {
-        margin-top: 1rem;
-    }
-    #talks {
-        margin-top: 2.5rem;
-    }
-    li {
-        display: grid;
-        grid-template-columns: 4.2rem minmax(0, 1fr);
-        gap: 0.7rem;
-        align-items: baseline;
-        font-size: 0.93rem;
-    }
-    li + li {
-        margin-top: 0.85rem;
-    }
-    li > time,
-    li > span {
-        font-size: 0.86rem;
-        font-variant-numeric: tabular-nums;
-    }
-    strong {
-        color: var(--primary);
-        font-weight: 600;
-    }
-    @media (max-width: 400px) {
-        li {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 0.1rem;
-        }
     }
 </style>

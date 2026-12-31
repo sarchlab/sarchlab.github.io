@@ -9,42 +9,22 @@ const cv = yaml.load(cvSource) as {
     sections: { id: string; entries: Entry[] }[]
 }
 
-// Only project selected text into the page. The full CV stays on the server.
-function entriesFor(section: string) {
-    const entries = cv.sections.find((s) => s.id === section)?.entries ?? []
-    return entries.map(({ content: [title, venue], meta: [date] }) => ({
-        title,
-        venue,
-        date,
-    }))
-}
-
 const month = new Intl.DateTimeFormat('en-US', {
     month: 'short',
     year: 'numeric',
     timeZone: 'UTC',
 })
 
-const awards = entriesFor('awardsEntries')
+const awards = cv.sections.find((s) => s.id === 'awardsEntries')?.entries
 function honor(title: string, venue: string) {
-    const entry = awards.find(
-        (item) => item.title === title && item.venue === venue
+    const entry = awards?.find(
+        ({ content }) => content[0] === title && content[1] === venue
     )
     if (!entry) throw new Error('Missing CV entry for ' + title)
-    return entry
+    return { title, venue, date: entry.meta[0] }
 }
 const professorship = honor('Class of 1953 Professorship', 'William & Mary')
 const career = honor('CAREER Award', 'NSF')
-const honors = [professorship, career, honor('Best Paper Award', "CHI'23")]
-const talks = entriesFor('talkEntries')
-    .slice(0, 3)
-    .map((talk) => {
-        const [m, y] = talk.date.split('/')
-        return {
-            ...talk,
-            date: month.format(Date.UTC(Number(y), Number(m) - 1)),
-        }
-    })
 
 function paperUpdate(id: string, lead: string, tail: string) {
     const paper = paperById(id)
@@ -86,24 +66,16 @@ const updates = [
     {
         date: professorship.date,
         label: professorship.date,
-        lead: professorship.venue + ' awarded me the',
-        text: professorship.title,
-        href: '/syifan#honors',
-        tail: '.',
+        text: `${professorship.venue} awarded me the ${professorship.title}.`,
     },
     {
         date: career.date,
         label: career.date,
-        lead: 'I received an',
-        text: career.venue + ' ' + career.title,
-        href: '/syifan#honors',
-        tail: '.',
+        text: `I received an ${career.venue} ${career.title}.`,
     },
 ]
 
 export const load: LayoutServerLoad = () => ({
-    honors,
-    talks,
     updates,
     year: new Date().getUTCFullYear(),
 })

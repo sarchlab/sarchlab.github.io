@@ -53,8 +53,12 @@
                     {#each data.updates as item}
                         <li>
                             <time datetime={item.date}>{item.label}</time>
-                            {item.lead}
-                            <a href={item.href}>{item.text}</a>{item.tail}
+                            {#if 'href' in item}
+                                {item.lead}
+                                <a href={item.href}>{item.text}</a>{item.tail}
+                            {:else}
+                                {item.text}
+                            {/if}
                         </li>
                     {/each}
                 </ul>
