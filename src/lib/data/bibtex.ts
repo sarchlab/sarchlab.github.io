@@ -11,16 +11,34 @@ const formats: Record<string, [string, string]> = {
     translation: ['book', 'publisher'],
     bookChapter: ['incollection', 'booktitle'],
 }
-const escape = (s: string) => s.replace(/[%&#_$]/g, '\\$&')
+
+const texSymbols: Record<string, string> = {
+    '\\': '\\textbackslash{}',
+    '{': '\\{',
+    '}': '\\}',
+    '%': '\\%',
+    '&': '\\&',
+    '#': '\\#',
+    _: '\\_',
+    $: '\\$',
+    '~': '\\textasciitilde{}',
+    '^': '\\textasciicircum{}',
+}
+
+// Replace each plain-text character just once, including literal backslashes.
+const escape = (s: string) => s.replace(/[\\{}%&#_$~^]/g, (c) => texSymbols[c])
+
 export function bibtex(p: Publication) {
-    const [type, venue] = formats[p.type] ?? ['misc', 'howpublished']
-    const authors = p.authors
-        .replace(/ \(co-first author\)/g, '')
-        .split(/,\s*(?:and )?/)
-        .join(' and ')
+    const [type, venue] = formats[p.bibtex?.type ?? p.type] ?? [
+        'misc',
+        'howpublished',
+    ]
+    const authors =
+        p.bibtex?.authors ??
+        p.authors.replace(/ \(co-first author\)/g, '').split(/,\s*(?:and )?/)
     const fields = [
         'title = {{' + escape(p.title.trim()) + '}}',
-        'author = {' + escape(authors) + '}',
+        'author = {' + authors.map(escape).join(' and ') + '}',
         venue +
             ' = {' +
             escape(
@@ -29,7 +47,23 @@ export function bibtex(p: Publication) {
             '}',
         'year = {' + p.year + '}',
     ]
-    const pages = p.identification_information?.match(/^(\d+)[–-](\d+)\.?$/)
+    if (p.bibtex?.translators)
+        fields.push(
+            'translator = {' +
+                p.bibtex.translators.map(escape).join(' and ') +
+                '}'
+        )
+
+    const info = p.identification_information ?? ''
+    // Volume(issue) and volume, issue (year) both occur in the catalog.
+    const issue = info.match(/^(\d+)(?:\((\d+)\)|,\s*(\d+)\b)/)
+    if (issue) {
+        fields.push(
+            'volume = {' + issue[1] + '}',
+            'number = {' + (issue[2] ?? issue[3]) + '}'
+        )
+    }
+    const pages = info.match(/(?:^|,\s*)(\d+)[–-](\d+)\.?$/)
     if (pages) fields.push('pages = {' + pages[1] + '--' + pages[2] + '}')
     const doi =
         p.doi?.replace('https://doi.org/', '') ??

@@ -84,11 +84,6 @@
             'calt' 1;
     }
 
-    .sec-title {
-        @apply text-4xl font-thin mt-8 mb-4;
-        color: var(--brand);
-    }
-
     h1,
     h2,
     h3,
@@ -127,26 +122,6 @@
 
     p {
         @apply mt-2;
-    }
-
-    .main-container {
-        @apply flex-grow;
-        @apply flex flex-col px-8 gap-4 items-start;
-        @apply md:flex-row md:justify-center;
-        @apply md:container md:mx-auto md:h-auto;
-        @apply justify-center;
-        @apply max-w-screen-2xl;
-    }
-
-    .main-container > .two-col-left {
-        @apply w-full;
-        @apply md:w-9/12 md:h-auto;
-    }
-
-    .main-container > .two-col-right {
-        @apply hidden;
-        @apply md:w-3/12  md:overflow-y-auto;
-        @apply md:flex;
     }
 
     .block-container {

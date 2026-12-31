@@ -43,6 +43,7 @@
     },
     {
         "id": "visualize-the-invisible",
+        "bibtex": { "type": "journal" },
         "title": "Visualize the Invisible: Exposing Causal Layers in GPU Performance Analysis through Milestone Abstractions",
         "authors": "Yuanhuan Deng, Katherine E. Isaacs, Yifan Sun",
         "venue": "IEEE VIS 2026",
@@ -233,6 +234,7 @@
         "id": "amd-gpu-programming",
         "title": "AMD GPU编程：基于ROCm/HIP的架构、工具链和开发流程",
         "authors": "过敏意、孙世轩、陈鑫宇、孙轶凡 编著",
+        "bibtex": { "authors": ["过敏意", "孙世轩", "陈鑫宇", "孙轶凡"] },
         "venue": "清华大学出版社",
         "year": 2026,
         "month": 8,
@@ -246,6 +248,10 @@
         "id": "resilience",
         "title": "告别内卷焦虑：走出内耗，重塑韧性",
         "authors": "R. Kelly Crace, Robert L. Crace 著；孙轶凡、张轶轩 译",
+        "bibtex": {
+            "authors": ["R. Kelly Crace", "Robert L. Crace"],
+            "translators": ["孙轶凡", "张轶轩"]
+        },
         "venue": "机械工业出版社",
         "year": 2026,
         "month": 3,
@@ -778,6 +784,7 @@
     },
     {
         "id": "visualization-design",
+        "bibtex": { "type": "journal" },
         "title": "Visualization Design Practices in a Crisis: Behind the Scenes with COVID-19 Dashboard Creators",
         "authors": "Yixuan Zhang, Yifan Sun, Joseph D Gaggiano, Neha Kumar, Clio Maria Adris, and Andrea G Parker",
         "venue": "IEEE VIS",

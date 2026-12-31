@@ -31,6 +31,34 @@
     afterNavigate(({ type }) => {
         if (type !== 'popstate') reveal()
     })
+
+    // Clicking the current URL again fires no hashchange. Let the router
+    // handle ordinary links and restore a filtered-out target before scrolling.
+    function repeatLink(event: MouseEvent) {
+        if (
+            nested ||
+            !location.hash ||
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.altKey ||
+            event.shiftKey ||
+            !(event.target instanceof Element)
+        )
+            return
+        const link = event.target.closest<HTMLAnchorElement>('a[href]')
+        if (
+            link?.href === location.href &&
+            !link.target &&
+            !link.hasAttribute('download') &&
+            !document.getElementById(location.hash.slice(1))
+        )
+            reveal()
+    }
+
+    const searchText = (text: string) =>
+        text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     $: catalog = publications
         .filter((p) => !filter || p.tags.includes(filter))
         .sort(
@@ -42,7 +70,7 @@
         )
     $: years = [...new Set(catalog.map((p) => p.year))]
     $: direction = researchTopics.find((t) => t.slug === topic)
-    $: terms = query.toLowerCase().trim().split(/\s+/)
+    $: terms = searchText(query).trim().split(/\s+/)
     $: visible = catalog.filter((p) => {
         if (year && String(p.year) !== year) return false
         if (
@@ -51,9 +79,9 @@
             !direction.architecturePublicationIds?.includes(p.id)
         )
             return false
-        const text = [p.title, p.authors, p.venue, p.venue_full, p.year]
-            .join(' ')
-            .toLowerCase()
+        const text = searchText(
+            [p.title, p.authors, p.venue, p.venue_full, p.year].join(' ')
+        )
         return terms.every((term) => text.includes(term))
     })
     $: groups = years
@@ -61,7 +89,7 @@
         .filter((g) => g.papers.length)
 </script>
 
-<svelte:window on:hashchange={reveal} />
+<svelte:window on:hashchange={reveal} on:click|capture={repeatLink} />
 {#if !nested}
     <div class="finder">
         <div class="filters" role="search" aria-label="Find publications">
