@@ -172,30 +172,6 @@
         }
     }
     @media (max-width: 767px) {
-        .personal :global(.nav-container) {
-            position: relative;
-            padding: 0;
-        }
-        .personal :global(.nav-container > a) {
-            display: none;
-        }
-        .personal :global(#menu-toggle-btn) {
-            position: absolute;
-            top: 0.875rem;
-            right: -10px;
-            z-index: 1;
-            display: grid;
-            place-items: center;
-            width: 44px;
-            height: 44px;
-        }
-        .personal :global(#nav-fold) {
-            margin: 0;
-            padding-block: 0.875rem;
-        }
-        .personal :global(#nav-menu-list) {
-            padding-right: 44px;
-        }
         .profile-content.with-news > aside.news-feed.home {
             margin: 0 auto 1.25rem;
             width: var(--measure);

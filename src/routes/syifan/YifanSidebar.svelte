@@ -1,39 +1,14 @@
 <script>
     import { page } from '$app/stores'
-    import { FileText, Mail, MapPin } from 'lucide-svelte'
-
-    const profiles = [
-        {
-            label: 'Google Scholar',
-            short: 'Scholar',
-            icon: '/googlescholar.png',
-            href: 'https://scholar.google.com/citations?user=LZg-kGAAAAAJ&hl=en',
-        },
-        {
-            label: 'GitHub',
-            icon: '/github.svg',
-            href: 'https://github.com/syifan',
-        },
-        {
-            label: '小红书',
-            icon: '/xiaohongshu.png',
-            href: 'https://www.xiaohongshu.com/user/profile/61da3d750000000010004c3e',
-        },
-        {
-            label: '哔哩哔哩',
-            icon: '/bilibili.svg',
-            href: 'https://space.bilibili.com/1914889792',
-        },
-    ]
 </script>
 
 <header>
     <div class="identity">
-        <a class="portrait" href="/syifan" aria-label="Yifan Sun home">
+        <a class="portrait" href="/syifan">
             <img
                 src="/people/yifan_profile-240.webp"
                 srcset="/people/yifan_profile-160.webp 160w, /people/yifan_profile-240.webp 240w"
-                sizes="(max-width:767px) 96px, 128px"
+                sizes="(max-width:560px) 72px, (max-width:767px) 96px, 128px"
                 alt="Yifan Sun"
             />
         </a>
@@ -51,53 +26,57 @@
         <div class="contact-info">
             <div class="entry address">
                 <img class="small-icon" src="/location.svg" alt="Office" />
-                <span class="mobile"
-                    ><MapPin size={17} aria-label="Office" /></span
-                >
                 <div>
-                    <span>ISC 4<span class="mobile">, Room</span> 1383</span>
+                    <span>ISC 4 1383</span>
                     <span>540 Landrum Drive</span>
-                    <span>Williamsburg, VA&nbsp;23185</span>
+                    Williamsburg, VA&nbsp;23185
                 </div>
             </div>
-            <div class="entry cv">
-                <img class="small-icon" src="/file.svg" alt="" />
+            <div class="entry">
+                <img class="small-icon" src="/file.svg" alt="file" />
                 <a
                     href="/syifan/cv"
                     aria-current={$page.url.pathname === '/syifan/cv'
                         ? 'page'
-                        : undefined}
-                    ><span class="mobile"
-                        ><FileText size={16} aria-hidden="true" /></span
-                    >CV</a
+                        : undefined}>CV</a
                 >
             </div>
-            <div class="entry email">
-                <img class="small-icon" src="/email.svg" alt="" />
+            <div class="entry">
+                <img class="small-icon" src="/email.svg" alt="email" />
                 <a href="mailto:profyifansun@gmail.com"
-                    ><span class="mobile"
-                        ><Mail size={17} aria-hidden="true" /></span
                     >profyifansun@gmail.com</a
                 >
             </div>
-            <div class="profiles">
-                {#each profiles as profile}
-                    <div class="entry">
-                        <img class="small-icon" src={profile.icon} alt="" />
-                        <a
-                            href={profile.href}
-                            aria-label={profile.label}
-                            style:--icon={'url(' + profile.icon + ')'}
-                        >
-                            {#if profile.short}
-                                <span class="desktop">{profile.label}</span>
-                                <span class="mobile">{profile.short}</span>
-                            {:else}
-                                {profile.label}
-                            {/if}
-                        </a>
-                    </div>
-                {/each}
+            <div class="entry">
+                <img
+                    class="small-icon"
+                    src="/googlescholar.png"
+                    alt="google scholar"
+                />
+                <a
+                    href="https://scholar.google.com/citations?user=LZg-kGAAAAAJ&hl=en"
+                    >Google Scholar</a
+                >
+            </div>
+            <div class="entry">
+                <img class="small-icon" src="/github.svg" alt="github" />
+                <a href="https://github.com/syifan">GitHub</a>
+            </div>
+            <div class="entry">
+                <img
+                    class="small-icon"
+                    src="/xiaohongshu.png"
+                    alt="xiaohongshu"
+                />
+                <a
+                    href="https://www.xiaohongshu.com/user/profile/61da3d750000000010004c3e"
+                >
+                    小红书
+                </a>
+            </div>
+            <div class="entry">
+                <img class="small-icon" src="/bilibili.svg" alt="bilibili" />
+                <a href="https://space.bilibili.com/1914889792"> 哔哩哔哩 </a>
             </div>
         </div>
     </div>
@@ -170,13 +149,7 @@
     .address img {
         margin-top: 0.2rem;
     }
-    .profiles {
-        display: contents;
-    }
-    .mobile {
-        display: none;
-    }
-    .address > div > span {
+    .address span {
         display: block;
     }
     .entry a {
@@ -215,47 +188,26 @@
     }
     @media (max-width: 767px) {
         header {
-            --ink: color-mix(in srgb, var(--primary) 56%, var(--brand));
             background: var(--wash);
-            border-bottom: 1px solid var(--rule);
+            border-block: 1px solid var(--rule);
         }
         .identity {
             width: var(--measure);
+            grid-template-columns: auto 1fr;
             margin: auto;
-            padding-block: 1.35rem 0.75rem;
-            grid-template-columns: auto minmax(0, 1fr);
-            gap: 0.75rem clamp(0.75rem, 4vw, 1.2rem);
-        }
-        .portrait {
-            align-self: start;
-            width: clamp(68px, 18.5vw, 76px);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            overflow: hidden;
-            box-shadow:
-                0 0 0 2px var(--wash),
-                -2px 2px 0 2px var(--amber);
+            align-items: center;
+            gap: 1rem;
+            padding-block: 1.5rem;
         }
         .portrait img {
-            width: 100%;
-            transform: scale(1.32);
-            transform-origin: 40% top;
-        }
-        .bio {
-            container-type: inline-size;
-            font-size: clamp(0.8125rem, 3.5vw, 0.875rem);
-            line-height: 1.45;
-            text-wrap: balance;
+            width: 6rem;
         }
         .bio :global(h1),
         .bio :global(h2) {
-            padding-right: 44px;
-            margin-bottom: 0.35rem;
-            font-size: clamp(1.375rem, 6.5vw, 1.65rem);
+            font-size: 1.9rem;
         }
-        .bio [lang='zh'] {
-            font-size: 0.9rem;
-            color: var(--ink);
+        .bio {
+            container-type: inline-size;
         }
         @container (min-width: 18em) {
             .school {
@@ -266,87 +218,43 @@
                 content: '· ';
             }
         }
-        .mobile {
-            display: inline;
-        }
-        .desktop,
-        .small-icon {
-            display: none;
-        }
         .contact-info {
+            grid-template-columns: 1fr minmax(min(14em, 65%), 1fr);
             grid-column: 1/-1;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 0.4rem 0.5rem;
             border: none;
             padding: 0;
-            font-size: 0.875rem;
+            gap: 0.6rem 1rem;
         }
-        .entry a {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            min-height: 44px;
-            color: var(--ink);
-            font-weight: 550;
-            text-decoration: none;
-        }
-        .entry a:hover {
-            text-decoration: underline;
-        }
-        .email {
-            grid-area: 1 / 1;
-        }
-        .cv {
-            grid-area: 1 / 2;
-        }
-        .cv a {
-            gap: 0.3rem;
-            padding-inline: 0.7rem;
-            border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
-            border-radius: 0.5rem;
-        }
-        .cv a[aria-current] {
-            border-color: var(--brand);
+        .entry {
+            gap: 0.4rem;
         }
         .address {
             grid-column: 1/-1;
-            gap: 0.5rem;
-            margin: 0;
-            font-size: 0.84375rem;
+            margin-bottom: 0;
         }
-        .address .mobile {
-            margin-top: 0.1rem;
-            color: var(--ink);
+        .address span {
+            display: inline;
         }
-        .address > div > span:not(:last-child) {
-            display: inline-block;
+        .address span:first-child::after {
+            content: ',';
         }
-        .address > div > span:first-child::after {
-            content: ' ·';
+        .address span:last-child::after {
+            content: '\A';
+            white-space: pre;
         }
-        .profiles {
-            grid-column: 1/-1;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            border-top: 1px solid var(--rule);
-            margin-top: 0.6rem;
-            padding-top: 0.55rem;
+    }
+    @media (max-width: 560px) {
+        .portrait img {
+            width: 4.5rem;
         }
-        .profiles a {
-            width: 100%;
-            flex-direction: column;
-            justify-content: center;
-            gap: 0.35rem;
-            padding-block: 0.4rem;
-            font-size: 0.8125rem;
-            color: var(--primary);
+        .bio,
+        .contact-info {
+            font-size: 0.83rem;
         }
-        .profiles a::before {
-            content: '';
-            width: 1.35rem;
-            height: 1.35rem;
-            background-color: var(--ink);
-            mask: var(--icon) center/contain no-repeat;
+        .bio :global(h1),
+        .bio :global(h2) {
+            font-size: 1.7rem;
+            margin-bottom: 0.3rem;
         }
     }
 </style>
