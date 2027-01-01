@@ -30,7 +30,7 @@
                 link: '/syifan/teaching',
             },
             {
-                name: 'Updates',
+                name: 'News',
                 link: '/syifan#updates',
             },
         ]}
@@ -48,7 +48,7 @@
                 id="updates"
                 aria-labelledby="updates-title"
             >
-                <h2 id="updates-title">Recent Updates</h2>
+                <h2 id="updates-title">News</h2>
                 <ul>
                     {#each data.updates as item}
                         <li>
@@ -118,7 +118,7 @@
         text-decoration: none;
     }
     @media (min-width: 901px) {
-        .personal :global(#nav-updates) {
+        .personal :global(#nav-news) {
             display: none;
         }
     }
