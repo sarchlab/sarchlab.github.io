@@ -36,15 +36,36 @@
         if (event.key !== 'Escape' || (!menuOpen && !themeOpen)) return
         event.preventDefault()
         if (themeOpen) return setThemeOpen(false)
-        menuOpen = false
+        closeMenus()
         await tick()
         menuButton.focus()
     }
 
-    afterNavigate(() => {
+    function closeMenus() {
         menuOpen = false
         themeOpen = false
-    })
+    }
+
+    function toggleMenu() {
+        if (menuOpen) closeMenus()
+        else menuOpen = true
+    }
+
+    // Same-page fragments skip afterNavigate. Leave scrolling to the browser.
+    function closeOnHashClick(event: MouseEvent) {
+        if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.altKey ||
+            event.shiftKey
+        )
+            return
+        if ((event.currentTarget as HTMLAnchorElement).hash) closeMenus()
+    }
+
+    afterNavigate(closeMenus)
 
     onMount(() => {
         const system = window.matchMedia('(prefers-color-scheme: dark)')
@@ -124,7 +145,7 @@
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
             aria-controls="nav-fold"
-            on:click={() => (menuOpen = !menuOpen)}
+            on:click={toggleMenu}
         >
             {@html feather.icons['menu'].toSvg()}
         </button>
@@ -144,6 +165,7 @@
                     >
                         <a
                             href={item.link}
+                            on:click={closeOnHashClick}
                             aria-current={$page.url.pathname === item.link
                                 ? 'page'
                                 : undefined}>{item.name}</a

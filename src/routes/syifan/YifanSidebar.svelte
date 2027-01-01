@@ -206,16 +206,20 @@
         .bio :global(h2) {
             font-size: 1.9rem;
         }
-        .school {
-            display: inline;
-            white-space: nowrap;
+        .bio {
+            container-type: inline-size;
         }
-        .school::before {
-            content: '· ';
+        @container (min-width: 18em) {
+            .school {
+                display: inline;
+                white-space: nowrap;
+            }
+            .school::before {
+                content: '· ';
+            }
         }
         .contact-info {
-            display: flex;
-            flex-wrap: wrap;
+            grid-template-columns: 1fr minmax(min(14em, 65%), 1fr);
             grid-column: 1/-1;
             border: none;
             padding: 0;
@@ -225,14 +229,18 @@
             gap: 0.4rem;
         }
         .address {
-            flex-basis: 100%;
+            grid-column: 1/-1;
             margin-bottom: 0;
         }
         .address span {
             display: inline;
         }
-        .address span::after {
+        .address span:first-child::after {
             content: ',';
+        }
+        .address span:last-child::after {
+            content: '\A';
+            white-space: pre;
         }
     }
     @media (max-width: 560px) {

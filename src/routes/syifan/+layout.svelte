@@ -1,16 +1,17 @@
-<script>
+<script lang="ts">
     import '$lib/lab.css'
     import Nav from '$components/nav.svelte'
-    import News from '$src/lib/components/news.svelte'
     import YifanSidebar from './YifanSidebar.svelte'
     import { page } from '$app/stores'
+    import type { LayoutData } from './$types'
+
+    export let data: LayoutData
 
     $: isCvRoute = $page.url.pathname.startsWith('/syifan/cv')
 </script>
 
-<div class="lab-site personal" class:cv={isCvRoute}>
+<div id="top" class="lab-site personal" class:cv={isCvRoute}>
     <Nav
-        hasNews
         logoAlt="Yifan Sun home"
         logoImg="/yifan_sun.svg"
         logoImgDark="/yifan_sun_dark.svg"
@@ -28,6 +29,10 @@
                 name: 'Teaching',
                 link: '/syifan/teaching',
             },
+            {
+                name: 'News',
+                link: '/syifan#updates',
+            },
         ]}
     />
 
@@ -37,9 +42,38 @@
             <slot />
         </main>
         {#if !isCvRoute}
-            <News />
+            <aside
+                class="news-feed"
+                class:home={$page.url.pathname === '/syifan'}
+                id="updates"
+                aria-labelledby="updates-title"
+            >
+                <h2 id="updates-title">News</h2>
+                <ul>
+                    {#each data.updates as item}
+                        <li>
+                            <time datetime={item.date}>{item.label}</time>
+                            {#if 'href' in item}
+                                {item.lead}
+                                <a href={item.href}>{item.text}</a>{item.tail}
+                            {:else}
+                                {item.text}
+                            {/if}
+                        </li>
+                    {/each}
+                </ul>
+            </aside>
         {/if}
     </div>
+
+    <footer>
+        <span>© {data.year} Yifan Sun</span>
+        <nav aria-label="Footer">
+            <a href="/">HUSCARL</a>
+            <a href="/syifan/cv">CV</a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </nav>
+    </footer>
 </div>
 
 <style>
@@ -57,6 +91,43 @@
     }
     .cv main {
         grid-column: 2 / -1;
+    }
+    footer,
+    footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.4rem;
+    }
+    footer {
+        width: var(--measure);
+        margin: auto auto 0;
+        border-top: 1px solid var(--rule);
+        padding-block: 1.25rem 1.75rem;
+        color: var(--copy);
+        font-size: 0.875rem;
+        justify-content: space-between;
+    }
+    footer a {
+        color: var(--primary);
+        padding-block: 0.35rem;
+        text-decoration-color: var(--brand);
+        text-underline-offset: 0.2em;
+    }
+    footer a:not(:hover, :focus-visible) {
+        text-decoration: none;
+    }
+    @media (min-width: 901px) {
+        .personal :global(#nav-news) {
+            display: none;
+        }
+    }
+    @media (max-width: 900px) {
+        .profile-content.with-news > aside.news-feed.home {
+            display: block;
+            grid-column: 2;
+            margin-top: 2.5rem;
+        }
     }
     .page-content :global(h1) {
         font-size: clamp(2rem, 3.3vw, 2.8rem);
@@ -101,6 +172,10 @@
         }
     }
     @media (max-width: 767px) {
+        .profile-content.with-news > aside.news-feed.home {
+            margin: 0 auto 1.25rem;
+            width: var(--measure);
+        }
         .profile-content.with-news {
             width: 100%;
             padding: 0;
@@ -112,6 +187,7 @@
         }
     }
     @media print {
+        footer,
         .cv > :global(nav),
         .cv .profile-content > :global(header) {
             display: none;
