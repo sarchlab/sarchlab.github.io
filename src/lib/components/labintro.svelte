@@ -30,10 +30,10 @@
             </div>
         </div>
         <img
-            src="/research/huscarl-trace.webp"
+            src="/research/huscarl-autumn.webp"
             width="1536"
             height="1024"
-            alt="A researcher following an execution trace that flows out of her screen"
+            alt="A researcher walks toward the Wren Building under a sketched roof that extends over the glass atrium of ISC 4 and two server racks."
             fetchpriority="high"
         />
     </div>
@@ -53,6 +53,11 @@
         justify-content: space-between;
         align-items: center;
         padding-block: clamp(2.5rem, 3.6vw, 4rem);
+    }
+
+    /* Keep the fine roof lines visible against the dark background. */
+    :global(.dark) .intro img {
+        filter: drop-shadow(0 0 0 #8ecae6);
     }
 
     .affiliation {
