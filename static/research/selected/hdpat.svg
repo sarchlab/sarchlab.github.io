@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 196" width="540" height="196" role="img" aria-labelledby="label">
+  <title id="label">A redirection table hit in HDPAT</title>
+  <style>
+    text{font-family:Roboto,Arial,sans-serif;font-size:20px;fill:#023047;font-weight:600}
+    .sub{font-size:18px;font-weight:500}
+    .ink{stroke:#023047;fill:none;stroke-width:2}
+    .flow{fill:none;stroke:#023047;stroke-width:2;marker-end:url(#arrow)}
+    .mid{text-anchor:middle}
+    .white{fill:white}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#023047"/></marker>
+  </defs>
+  <rect width="540" height="196" fill="#eff8fc"/>
+  <defs>
+    <rect id="tile" width="18" height="18" rx="3" fill="#8ecae6"/>
+    <g id="row"><use href="#tile"/><use href="#tile" x="22"/><use href="#tile" x="44"/><use href="#tile" x="66"/><use href="#tile" x="88"/></g>
+    <g id="mesh"><use href="#row"/><use href="#row" y="22"/><use href="#row" y="44"/><use href="#row" y="66"/></g>
+  </defs>
+  <use href="#mesh" x="27" y="26"/>
+  <use href="#mesh" x="407" y="26"/>
+  <rect x="71" y="70" width="18" height="18" fill="#023047" rx="3"/>
+  <rect x="473" y="48" width="18" height="18" fill="#ffb703" rx="3" stroke="#023047" stroke-width="2"/>
+  <rect x="218" y="26" width="104" height="84" rx="5" fill="#fff" stroke="#219ebc" stroke-width="2"/>
+  <path d="M227 39H313 M227 58H313 M227 77H313 M227 96H313" stroke="#8ecae6" stroke-width="11"/>
+  <path d="M227 58H313" stroke="#ffb703" stroke-width="11"/>
+  <path class="flow" d="M140 65H209"/><path class="flow" d="M329 65H398"/>
+  <g class="mid">
+    <text x="174" y="52" class="sub">Miss</text><text x="363" y="52" class="sub">Hit</text>
+    <text x="80" y="143">Nearby</text><text x="80" y="167">cache</text>
+    <text x="270" y="143">Redirection</text><text x="270" y="167">table</text>
+    <text x="460" y="143">Peer with</text><text x="460" y="167">translation</text>
+  </g>
+</svg>

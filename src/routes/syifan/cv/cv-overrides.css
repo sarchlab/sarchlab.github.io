@@ -29,3 +29,82 @@
 .easycv-table tr.entry-start:not(.condensed-row):not(:first-child) > td {
     padding-top: 0.8rem;
 }
+
+/* Use the space beside the profile without changing the printed page. */
+@media screen {
+    .easycv-container {
+        margin-top: 0;
+        padding-inline: 0;
+    }
+
+    .easycv-page {
+        padding-inline: clamp(1.25rem, 4vw, 4rem);
+        overflow-wrap: anywhere;
+    }
+
+    .floating-actions {
+        position: sticky;
+        inset: 0 auto auto;
+        order: -1;
+        flex-flow: row wrap;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-width: 53.125rem;
+        padding-block: 0.6rem;
+        background: var(--easycv-bg-page);
+    }
+
+    .action-button,
+    .theme-toggle-container {
+        box-shadow: none;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .floating-actions {
+        justify-content: center;
+        gap: 0.4rem;
+    }
+
+    .action-button {
+        padding-inline: 0.75rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* EasyCV stacks cells on phones but retains the narrow desktop date width. */
+@media screen and (max-width: 37.5rem) {
+    .easycv-table td {
+        width: auto;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .action-button {
+        padding-inline: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .theme-toggle-option {
+        padding-inline: 0.45rem;
+    }
+}
+
+@media screen and (min-width: 901px) {
+    .easycv-page {
+        padding-top: 2.5rem;
+    }
+}
+
+@media screen and (min-width: 901px) and (max-width: 1100px) {
+    .easycv-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact {
+        align-items: flex-start;
+        text-align: left;
+    }
+}

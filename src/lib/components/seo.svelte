@@ -1,5 +1,5 @@
 <script lang="ts">
-    const SITE_URL = 'https://sarchlab.org'
+    const SITE_URL = 'https://huscarl.studio'
 
     export let title: string
     export let description: string

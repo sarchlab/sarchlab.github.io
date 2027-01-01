@@ -181,7 +181,7 @@
         <h2 class="text-theme font-bold mb-6">Organizer</h2>
         <ul>
             <li>
-                <a href="https://sarchlab.org/syifan"> Yifan Sun </a>
+                <a href="/syifan"> Yifan Sun </a>
                 <span class="affiliation">(William & Mary)</span>
             </li>
             <li>

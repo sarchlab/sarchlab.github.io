@@ -1,6 +1,5 @@
 <script>
     import '$src/app.css'
-    import News from '$components/news.svelte'
     import Seo from '$components/seo.svelte'
     import PublicationList from '$src/lib/components/publication_list.svelte'
 
@@ -16,7 +15,7 @@
 />
 
 <div>
-    <h1 class="sec-title">Publications</h1>
+    <h1>Publications</h1>
     <PublicationList filter="yifan" publications={data.publications} />
 </div>
 

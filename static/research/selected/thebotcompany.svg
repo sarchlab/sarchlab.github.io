@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 196" width="540" height="196" role="img" aria-labelledby="label">
+  <title id="label">TheBotCompany milestone and verification loop</title>
+  <style>
+    text{font-family:Roboto,Arial,sans-serif;font-size:20px;fill:#023047;font-weight:600}
+    .sub{font-size:18px;font-weight:500}
+    .ink{stroke:#023047;fill:none;stroke-width:2}
+    .flow{fill:none;stroke:#023047;stroke-width:2;marker-end:url(#arrow)}
+    .mid{text-anchor:middle}
+    .white{fill:white}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#023047"/></marker>
+  </defs>
+  <rect width="540" height="196" fill="#eff8fc"/>
+  <g class="mid">
+    <text x="270" y="31">Researcher sets success criteria</text>
+    <path d="M90 57V47H450V57M270 47V57" fill="none" stroke="#219ebc" stroke-width="2"/>
+    <rect x="20" y="68" width="140" height="69" rx="7" fill="#023047"/>
+    <rect x="200" y="68" width="140" height="69" rx="7" fill="#023047"/>
+    <rect x="380" y="68" width="140" height="69" rx="7" fill="#ffb703"/>
+    <text class="white" x="90" y="96">Plan</text>
+    <text class="sub white" x="90" y="120">Milestone</text>
+    <text class="white" x="270" y="96">Implement</text>
+    <text class="sub white" x="270" y="120">Code changes</text>
+    <text x="450" y="96">Verify</text>
+    <text class="sub" x="450" y="120">Test results</text>
+    <path class="flow" d="M165 103H193"/>
+    <path class="flow" d="M345 103H373"/>
+    <path class="flow" d="M450 142V169H270V145"/>
+    <text x="145" y="176" class="sub">Revise if a check fails</text>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types'
 import { researchTopics } from '$lib/data/research_topics'
 
-const SITE_URL = 'https://sarchlab.org'
+const SITE_URL = 'https://huscarl.studio'
 const paths = [
     '/',
     '/people',

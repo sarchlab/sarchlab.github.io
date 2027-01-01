@@ -20,17 +20,21 @@
     {/if}
 </div>
 
-<style lang="postcss">
+<style>
     .course {
-        @apply flex flex-col;
-        @apply border-l-2 border-muted pl-3;
+        border-left: 3px solid var(--brand);
+        padding-left: 1rem;
     }
-
     .course-year {
-        @apply text-muted-foreground;
+        font-weight: 600;
+        font-size: 0.87rem;
     }
-
     .course-title {
-        @apply font-bold;
+        font-size: 1.1rem;
+        font-weight: 650;
+        color: var(--primary);
+    }
+    a {
+        font-size: 0.9rem;
     }
 </style>
